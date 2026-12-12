@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#e6e3f0"/>
+  <rect x="150" y="80" width="100" height="80" fill="#bab6c9" stroke="#6b6784" stroke-width="4"/>
+  <rect x="150" y="80" width="100" height="16" fill="#7b5ea0"/>
+  <circle cx="178" cy="120" r="9" fill="#e0a030"/>
+  <path d="M156 154 L190 124 L210 142 L226 130 L246 154 Z" fill="#6a7fa8"/>
+  <text x="200" y="200" font-family="Courier New, monospace" font-size="20" font-weight="bold" fill="#1f1b2e" text-anchor="middle">IMAGE NOT FOUND</text>
+  <text x="200" y="228" font-family="Courier New, monospace" font-size="15" fill="#6b6784" text-anchor="middle">add the file to images/</text>
+</svg>

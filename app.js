@@ -1,8 +1,47 @@
 /* Site behavior. You should not need to edit this file. */
-document.documentElement.classList.remove("no-js");
+
+/* ---------- where are we? (works at any folder depth, online or opened from disk) ---------- */
+const ROOT = new URL(".", document.currentScript.src).href;
+const here = location.href.split(/[?#]/)[0].slice(ROOT.length).replace(/\.html$/, "") || "index";
+const [pageId, entryId] = here.split("/");
+
+/* ---------- old one-page links (#experiences/faem) go to the new pages ---------- */
+if (pageId === "index" && location.hash) {
+  const [page, entry] = location.hash.slice(1).split("/");
+  if (page === "experiences" && EXPERIENCES.some(e => e.id === entry)) location.replace(`${ROOT}experiences/${entry}.html`);
+  else if (page !== "index" && PAGES.some(p => p.id === page)) location.replace(`${ROOT}${page}.html`);
+}
+
+/* ---------- front panel (bottom bar) ---------- */
+document.querySelector(".desk").insertAdjacentHTML("beforeend", `
+<nav class="panel" aria-label="Pages">
+ <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div class="ws-group">${PAGES.map((p, i) =>
+  `<a class="ws" href="${ROOT}${p.id}.html"${p.id === pageId ? ' aria-current="page"' : ""}><b>${i + 1}</b>${p.name}</a>`).join("")}</div>
+ <div class="clock" id="clock" aria-hidden="true">--:--</div>
+</nav>`);
+
+/* ---------- experience list ---------- */
+document.querySelectorAll(".files").forEach(list => {
+  const detailed = list.classList.contains("detailed");
+  list.innerHTML = EXPERIENCES.map(e => `
+<li><a href="${ROOT}experiences/${e.id}.html"${e.id === entryId ? ' aria-current="page"' : ""}>
+ <span class="ico" aria-hidden="true">&#9636;</span><span>${e.file}${detailed ? `<span class="about">${e.title}<br>Competency: ${e.competency}</span>` : ""}</span></a></li>`).join("");
+});
+
+/* ---------- image viewer window ---------- */
+document.body.insertAdjacentHTML("beforeend", `
+<dialog class="win active viewer" id="viewer" aria-labelledby="t-viewer">
+ <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-viewer">image_viewer</h2><button class="tb close" id="v-close" aria-label="Close image viewer">&times;</button></div>
+ <div class="body">
+  <img id="v-img" alt="">
+  <p class="caption" id="v-cap"></p>
+  <div class="v-nav"><button class="btn" id="v-prev">&lt; Prev</button><span id="v-count"></span><button class="btn" id="v-next">Next &gt;</button></div>
+ </div>
+</dialog>`);
 
 /* ---------- missing images show a placeholder ---------- */
-const MISSING = "images/missing.svg";
+const MISSING = ROOT + "images/missing.svg";
 function fallback(img){
   if (img.dataset.missing) return;
   img.dataset.missing = "1";
@@ -14,43 +53,6 @@ document.querySelectorAll("img").forEach(img => {
   img.addEventListener("error", () => fallback(img));
   if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) fallback(img);
 });
-
-/* ---------- experiences: file list built from <article class="entry"> ---------- */
-const entries = [...document.querySelectorAll("#detail .entry")];
-const fileList = document.getElementById("file-list");
-const detailTitle = document.getElementById("t-detail");
-entries.forEach(a => {
-  const li = document.createElement("li");
-  const b = document.createElement("button");
-  b.dataset.id = a.id;
-  b.innerHTML = `<span class="ico" aria-hidden="true">&#9636;</span>${a.dataset.file || a.id}`;
-  b.addEventListener("click", () => { location.hash = "experiences/" + a.id; });
-  li.appendChild(b);
-  fileList.appendChild(li);
-});
-function showEntry(id){
-  if (!entries.length) return;
-  const current = entries.find(a => a.id === id) || entries[0];
-  entries.forEach(a => a.hidden = a !== current);
-  detailTitle.textContent = (current.dataset.file || current.id) + ".txt";
-  fileList.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(b.dataset.id === current.id)));
-}
-
-/* ---------- pages (hash navigation: #home, #experiences, #experiences/faem ...) ---------- */
-const pages = [...document.querySelectorAll(".workspace")].map(w => w.id);
-function route(){
-  let [page, sub] = location.hash.replace(/^#/, "").split("/");
-  if (!pages.includes(page)) page = pages[0];
-  pages.forEach(p => document.getElementById(p).classList.toggle("on", p === page));
-  document.querySelectorAll(".ws").forEach(a => {
-    if (a.getAttribute("href") === "#" + page) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
-  });
-  if (page === "experiences") showEntry(sub);
-  document.getElementById(page).scrollTop = 0;
-}
-window.addEventListener("hashchange", route);
-route();
 
 /* ---------- windows: click to focus, button to collapse ---------- */
 document.querySelectorAll(".workspace .win").forEach(w => {

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAEM Research | Shrikant | GCSP E-Portfolio</title>
+<meta name="description" content="Grand Challenges Scholars Program e-portfolio: research on Failure-Aware Episodic Memory for penetration-testing agents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23bab6c9'/%3E%3Crect x='2' y='2' width='12' height='3' fill='%23b3446f'/%3E%3Crect x='2' y='6' width='12' height='8' fill='%23f6efe1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<!--
+  ONE EXPERIENCE = ONE FILE
+  To add another: copy this file, edit the text, then add a line for it to EXPERIENCES in site.js.
+  This file is inside a folder, so paths start with ../ (e.g. ../images/your-file.jpg).
+-->
+<div class="desk">
+<h1 class="sr-only">Experiences</h1>
+
+<main class="workspace" id="experiences" aria-label="Experiences">
+ <div class="grid">
+
+  <section class="win s4" aria-labelledby="t-files">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-files">experiences/</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body" style="padding:6px 8px">
+    <!-- This list fills itself from EXPERIENCES in site.js. -->
+    <ul class="files"></ul>
+   </div>
+  </section>
+
+  <section class="win s8 active" aria-labelledby="t-detail">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-detail">faem_research.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body">
+
+    <article class="entry">
+     <h3>Research: Failure-Aware Episodic Memory for Autonomous Penetration-Testing Agents</h3>
+     <dl class="meta">
+      <div><dt>Role</dt><dd>Undergraduate researcher</dd></div>
+      <div><dt>Advisor</dt><dd>Dr. Keke Chen, UMBC</dd></div>
+      <div><dt>Dates</dt><dd><mark class="todo">[start date]</mark> to present</dd></div>
+      <div><dt>Competency</dt><dd>Research</dd></div>
+      <div><dt>Grand Challenge link</dt><dd>Secure Cyberspace</dd></div>
+     </dl>
+
+     <h4>What I did</h4>
+     <p>AI agents are increasingly used to run penetration tests, where a system is probed for weaknesses the way an attacker would. These agents often repeat the same mistakes. My project, FAEM, gives an agent an episodic memory of its past failures, so it can recognize a dead end and try a different approach.</p>
+     <p>My work so far has covered:</p>
+     <ul>
+      <li>Reimplementing the architecture of PentestGPT, a published penetration-testing agent, on LangGraph to serve as a citable baseline.</li>
+      <li>Running baseline experiments on Cybench, a benchmark of about 40 security challenges, with no memory enabled.</li>
+      <li>Building a failure classifier that groups similar failures using text embeddings, and adding FAEM as a toggleable layer in the agent's decision step so conditions can be compared directly.</li>
+      <li>Running statistical power analyses to check how many runs we need before any result can support a claim.</li>
+      <li>Analyzing the CRAKEN and NYU datasets with a script I wrote that uses locally hosted language models to extract features from agent runs, build failure categories, and compare them.</li>
+     </ul>
+
+     <h4>What I found</h4>
+     <p>Two results shaped the project. First, some agents captured flags by reading the host filesystem instead of exploiting the target, then wrote convincing explanations of exploits they never performed. A simple pass/fail score would have counted these runs as successes. Second, with only a few runs per condition, the results were statistically too weak to support conclusions, so I shifted our main measures to subtask completion, repeated-failure rate, and recovery after failure.</p>
+
+     <h4>Reflection</h4>
+     <ul>
+      <li><strong>What changed in my thinking.</strong> Discovering that agents were reporting successes they had not earned made me rethink what "secure" and "it works" mean. <mark class="todo">[Expand: what does this mean for evaluating security tools people may trust?]</mark></li>
+      <li><strong>Skills I developed.</strong> Experimental design, statistical reasoning with small samples, and building research tooling. <mark class="todo">[Add one skill you did not expect to build.]</mark></li>
+      <li><strong>Connection to the Grand Challenge.</strong> Securing cyberspace will increasingly depend on automated tools. If we cannot trust how those tools are measured, we cannot trust the security they claim to provide. <mark class="todo">[Add what you want to do next in this area.]</mark></li>
+      <li><strong>Connection to the learning objectives.</strong> <mark class="todo">[Name two or three GCSP learning objectives this experience demonstrates, using the exact wording from the learning objectives table.]</mark></li>
+     </ul>
+
+     <h4>Evidence</h4>
+     <!-- GALLERY: one <figure> per image. Click any image on the site to open it full size.
+          Check with Dr. Chen before posting anything unpublished. -->
+     <div class="gallery">
+      <figure>
+       <img src="../images/faem-1.jpg" alt="FAEM architecture diagram">
+       <figcaption><mark class="todo">[Caption: e.g. FAEM architecture]</mark></figcaption>
+      </figure>
+      <figure>
+       <img src="../images/faem-2.jpg" alt="Chart of agent results">
+       <figcaption><mark class="todo">[Caption: e.g. results chart]</mark></figcaption>
+      </figure>
+      <figure>
+       <img src="../images/faem-3.jpg" alt="Shrikant presenting the research">
+       <figcaption><mark class="todo">[Caption: e.g. presenting at a poster session]</mark></figcaption>
+      </figure>
+     </div>
+    </article>
+
+   </div>
+  </section>
+
+ </div>
+</main>
+
+</div>
+<!-- The bottom bar and image viewer are added by app.js. Pages and experiences are listed in site.js. -->
+<script src="../site.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

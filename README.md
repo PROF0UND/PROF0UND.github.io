@@ -3,17 +3,22 @@
 A Solaris CDE-style portfolio site with four pages (Home, Experiences, Competencies, Contact). It's plain HTML and CSS with no build step, so any static host can serve it.
 
 ```
-index.html   all page text (this is the file you edit most)
-style.css    colors, fonts, layout
-app.js       navigation, image viewer (no need to edit)
-images/      your photos
+index.html          Home page
+experiences.html    list of experiences (fills itself from site.js)
+experiences/        one file per experience, e.g. faem.html
+competencies.html   Competencies page
+contact.html        Contact page
+site.js             list of pages and experiences (edit when you add one)
+style.css           colors, fonts, layout
+app.js              bottom bar, image viewer (no need to edit)
+images/             your photos
 ```
 
 To preview it, double-click `index.html` and it opens in your browser.
 
 ## Editing text
 
-Open `index.html` in any editor (VS Code, Kate, or GitHub's web editor). Each page is a `<main class="workspace">` block, and each window is a `<section class="win">`.
+Open the page you want to change in any editor (VS Code, Kate, or GitHub's web editor). Each window is a `<section class="win">`.
 
 Change the words between the tags and leave the tags alone:
 
@@ -21,7 +26,7 @@ Change the words between the tags and leave the tags alone:
 <p>This is a paragraph. Edit these words.</p>
 ```
 
-Yellow placeholders look like `<mark class="todo">[...]</mark>`. Replace the whole `<mark>...</mark>` with your text, then search the file for `todo` to confirm none are left.
+Yellow placeholders look like `<mark class="todo">[...]</mark>`. Replace the whole `<mark>...</mark>` with your text, then search the folder for `class="todo"` to confirm none are left.
 
 To rename a window, edit its title, e.g. `<h2 id="t-about">about_me.txt</h2>`.
 
@@ -30,9 +35,11 @@ To rename a window, edit its title, e.g. `<h2 id="t-about">about_me.txt</h2>`.
 1. Put the file in `images/`. Use lowercase names with no spaces, e.g. `suas-launch-2026.jpg`.
 2. Point an `<img>` at it: `<img src="images/suas-launch-2026.jpg" alt="Describe what's in the photo">`.
 
+Files inside `experiences/` are one folder down, so their image paths start with `../`: `<img src="../images/suas-launch-2026.jpg" ...>`.
+
 **Your headshot:** save it as `images/headshot.jpg` and it appears on the Home page automatically.
 
-**A gallery** (clicking any image opens it full size with Prev/Next). Paste this inside any window and add one `<figure>` per photo:
+**A gallery** (clicking any image opens it full size with Prev/Next). Paste this inside any window and add one `<figure>` per photo (use `../images/` in an experience file):
 
 ```html
 <div class="gallery">
@@ -56,15 +63,26 @@ To rename a window, edit its title, e.g. `<h2 id="t-about">about_me.txt</h2>`.
 
 ## Adding an experience
 
-In `index.html`, find `<article class="entry" id="faem" data-file="faem_research">`. Copy everything from there to its closing `</article>` and paste the copy right after it. Then:
+1. Copy `experiences/faem.html` to a new file in the same folder, e.g. `experiences/suas.html`.
+2. In the copy, change the `<title>`, the description, the window title (`faem_research.txt`), the text, and the images.
+3. In `site.js`, add a block to `EXPERIENCES`. The `id` must match the file name:
 
-- change `id` to something short and unique, e.g. `id="suas"`
-- change `data-file` to the name shown in the file list, e.g. `data-file="suas_competition"`
-- replace the text and images
+```js
+{
+  id: "suas",
+  file: "suas_competition",
+  title: "SUAS Competition",
+  competency: "Interdisciplinarity",
+},
+```
 
-It appears in the `experiences/` list automatically. To link straight to it, use `#experiences/suas`.
+It then appears in every experience list automatically.
 
 On the Competencies page, light an area's lamp by changing `class="lamp"` to `class="lamp on"` and `class="st"` to `class="st on"`.
+
+## Adding a page
+
+Copy `contact.html` to a new file, e.g. `resume.html`, change its `<title>`, hidden `<h1>`, `<main>` label and contents, then add `{ id: "resume", name: "Resume" },` to `PAGES` in `site.js`. The button appears on every page.
 
 ## Changing colors
 
@@ -73,7 +91,7 @@ Change the values at the top of `style.css`, e.g. `--desk` for the background or
 ## Publishing on GitHub Pages (free)
 
 1. On GitHub, create a new **public** repository, e.g. `gcsp-portfolio`.
-2. On the empty repo page, click **uploading an existing file**. Drag in `index.html`, `style.css`, `app.js`, `README.md` and the `images` folder, then click **Commit changes**.
+2. On the empty repo page, click **uploading an existing file**. Drag in everything in this folder, including the `experiences` and `images` folders, then click **Commit changes**.
 3. Go to **Settings → Pages**. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main**, folder to **/ (root)**, and click **Save**.
 4. After a minute or two, the site is live at `https://YOUR-USERNAME.github.io/gcsp-portfolio/`.
 
@@ -86,9 +104,9 @@ The site is public, so check before posting unpublished research figures or anyt
 You can keep the UMBC Google Site as the address you submit and show this site inside it:
 
 1. On a Google Sites page, choose **Insert → Embed → By URL**.
-2. Paste the page's link, e.g. `https://YOUR-USERNAME.github.io/gcsp-portfolio/#experiences`.
+2. Paste the page's link, e.g. `https://YOUR-USERNAME.github.io/gcsp-portfolio/experiences.html`.
 3. Choose **Whole page**, insert it, and drag it full width and tall.
 
 Now edits on GitHub show up on the Google Site automatically, with no more pasting code.
 
-Page links: `#home`, `#experiences`, `#competencies`, `#contact`, and `#experiences/<id>` for one experience.
+Page links: `index.html`, `experiences.html`, `competencies.html`, `contact.html`, and `experiences/<id>.html` for one experience. Old links such as `#experiences/faem` still work and redirect to the new pages.

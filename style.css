@@ -139,6 +139,9 @@ a:focus-visible,button:focus-visible{outline:3px dashed var(--amber);outline-off
 .poster .body{padding:0}
 .poster .gallery{display:block;margin:0}
 .poster .gallery figure{padding:0;border:0}
+.poster .gallery img{aspect-ratio:auto}
+.gallery.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.photos:not(:has(figure:not([hidden]))){display:none}
 .doc .body{padding:0}
 .doc-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--gray);font-family:var(--mono);font-size:13px;border-bottom:2px solid var(--gray-dk)}
 .doc-bar .btn{margin:0;padding:3px 10px;font-size:13px}

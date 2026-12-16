@@ -95,7 +95,7 @@ function show(i){
   const fig = group[index];
   const img = fig.querySelector("img");
   const cap = fig.querySelector("figcaption");
-  viewer.classList.toggle("reading", !!fig.closest(".pages"));
+  viewer.classList.toggle("reading", !!fig.closest(".pages, .poster"));
   viewer.scrollTop = 0;
   vImg.src = img.src;
   vImg.alt = img.alt;

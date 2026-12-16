@@ -37,12 +37,40 @@
      <ul>
       <li>I logged 314 agent runs across 52 security challenges.</li>
       <li>In early results, agents with this memory wasted less effort on commands that had already failed.</li>
-      <li>Some agents read flags from the host filesystem instead of exploiting the target.</li>
      </ul>
-     <p class="takeaway">If we cannot trust how security tools are measured, we cannot trust the security they promise.</p>
+     <a class="btn" href="#reflection">Read my reflection</a>
      <a class="btn" href="../docs/faem-poster.pdf">Open poster PDF</a>
      <a class="btn" href="../experiences.html">&lt; All experiences</a>
     </article>
+   </div>
+  </section>
+
+  <section class="win s6" aria-labelledby="t-did">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-did">what_i_did.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body">
+    <h3>What I Did</h3>
+    <ul>
+     <li>Rebuilt PentestGPT, a published security-testing agent, to use as a baseline.</li>
+     <li>Added FAEM as a layer that can be switched on or off, so the two versions can be compared directly.</li>
+     <li>Built a classifier that groups similar failures together.</li>
+     <li>Wrote a script that uses locally hosted AI models to pull key details from each run.</li>
+    </ul>
+    <h3>What I Found</h3>
+    <p>Some agents read the answer from the host filesystem, then described exploits they never performed. A simple pass/fail score would have counted those runs as successes.</p>
+    <p>My early tests also had too few runs to support firm conclusions. I changed what we measure: subtasks completed, failures repeated, and recovery after a failure.</p>
+   </div>
+  </section>
+
+  <section class="win s6 active" aria-labelledby="t-reflection" id="reflection">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-reflection">reflection.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body">
+    <h3>Reflection</h3>
+    <h4>What changed in my thinking</h4>
+    <p>Finding agents that reported successes they had not earned made me rethink what "secure" and "it works" mean.</p>
+    <h4>Skills I developed</h4>
+    <p>Designing experiments, reasoning with small samples, and building research tools.</p>
+    <h4>Connection to Secure Cyberspace</h4>
+    <p>Security will depend more and more on automated tools. If we cannot trust how those tools are measured, we cannot trust the security they promise.</p>
    </div>
   </section>
 

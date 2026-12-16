@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=9">
+<link rel="stylesheet" href="../style.css?v=10">
 </head>
 <body>
 <div class="desk">
@@ -32,7 +32,7 @@
    <div class="body">
     <article class="entry">
      <h3>Can Google Trace a Photo to Your Phone?</h3>
-     <p class="prompt">Fall 2026 &middot; INSuRE team research</p>
+     <p class="prompt">CMSC 691 &middot; Fall 2026 &middot; INSuRE team research</p>
      <p>C2PA attaches signed proof of origin to photos. We studied how the Pixel 10 gets the certificates behind that proof.</p>
      <ul>
       <li>Google says the process is private, but its key service recognizes each device.</li>
@@ -40,9 +40,75 @@
       <li>That same link could help block phones that sign fake photos.</li>
      </ul>
      <p class="prompt">With Krishna M Chaulagain, Lorena Sarasua-Fernandez, and Ilya Shchelokov. Mentored by Dr. Edward Zieglar (NSA) and Dr. Alan T. Sherman (UMBC).</p>
+     <a class="btn" href="#story">Read the full story</a>
      <a class="btn" href="../docs/c2pa-poster.pdf">Open poster PDF</a>
      <a class="btn" href="../experiences.html">&lt; All experiences</a>
     </article>
+   </div>
+  </section>
+
+  <section class="win s12 active" id="story" aria-labelledby="t-story">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-story">the_project.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body story">
+    <section class="row">
+     <div>
+      <h3>The Problem</h3>
+      <p>AI can now make fake photos that look real. C2PA is an industry standard that helps people check where a photo came from.</p>
+      <p>When a Pixel 10 takes a picture, it attaches a signed record. Anyone can check that signature later.</p>
+     </div>
+     <div class="gallery"><figure><img src="../images/c2pa-workflow.webp" alt="Five steps: create content, create manifest, sign, embed, verify"><figcaption>How C2PA signs a photo</figcaption></figure></div>
+    </section>
+    <section class="row">
+     <div>
+      <h3>Why Revocation Is Hard</h3>
+      <p>A signature only helps if bad ones can be cancelled, or revoked. Cancelling one photo's certificate does not stop a hacked phone from getting another and signing more fakes.</p>
+      <p>Blocking the whole phone would stop the abuse. But that means someone has to recognize the phone, which raises a privacy question.</p>
+     </div>
+     <div class="gallery"><figure><img src="../images/c2pa-revocation.webp" alt="Comparison of revoking a device certificate and revoking individual image certificates"><figcaption>The tradeoff: stop the abuse or protect privacy</figcaption></figure></div>
+    </section>
+    <section class="row">
+     <div>
+      <h3>What We Did</h3>
+      <p>We rebuilt the steps a Pixel follows to get its signing certificates from Google.</p>
+      <p>Building on work by security researcher David Buchanan, we used a rooted Pixel 10 Pro to sign images that its camera never took. The certificates were real and issued by Google.</p>
+     </div>
+     <div class="gallery"><figure><img src="../images/c2pa-enroll.webp" alt="A Pixel sends an attestation chain and signing request to a Google API, which returns a C2PA certificate"><figcaption>How a Pixel asks Google for a certificate</figcaption></figure></div>
+    </section>
+    <section class="row">
+     <div>
+      <h3>Checking the Protocol</h3>
+      <p>We also modeled the process in CPSA, a tool that searches for every way a protocol could play out, including with an attacker on the network.</p>
+      <p>Our model did not guarantee that each signing request came from the real camera app. Keeping a key secret is not the same as controlling who can use it.</p>
+     </div>
+     <div class="gallery"><figure><img src="../images/c2pa-cpsa.webp" alt="Two protocol diagrams: the intended ten-step workflow and the shape CPSA found"><figcaption>The steps we expected (left) and what CPSA found (right)</figcaption></figure></div>
+    </section>
+    <section class="row">
+     <div>
+      <h3>What We Found</h3>
+      <p>Google describes its design as private. That may hold for the public, but Google's key server (RKP) recognizes each phone by a secret built into its hardware.</p>
+      <p>Google may therefore be able to link certificates to one phone. We could not see Google's internal records, so we have not shown that it does.</p>
+      <p>The same link could also be useful: Google might be able to block a hacked phone without revealing its identity to the public.</p>
+     </div>
+     <div class="gallery"><figure><img src="../images/c2pa-rkp.webp" alt="Two phones each send a unique device secret to Google's RKP server and receive their own keys"><figcaption>Google's server gives each phone its own keys</figcaption></figure></div>
+    </section>
+   </div>
+  </section>
+
+  <section class="win s6" aria-labelledby="t-link">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-link">secure_cyberspace.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body">
+    <h3>Connection to Secure Cyberspace</h3>
+    <p>People need a way to tell real photos from fakes, and that system has to be secure and honest about privacy.</p>
+    <p>Our work suggests a system could block hacked phones and still protect the public's privacy. It should also say clearly who can identify a device.</p>
+   </div>
+  </section>
+
+  <section class="win s6" aria-labelledby="t-next">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-next">whats_next.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body">
+    <h3>Where It Is Now</h3>
+    <p>We presented this poster at the end of CMSC 691. The project is still active, and it is on track to be presented at the SSR 2027 conference.</p>
+    <p>Next, we plan to compare certificates across more phones, test the network connection again, and extend our CPSA model.</p>
    </div>
   </section>
 
@@ -69,7 +135,7 @@
 
 </div>
 <!-- The bottom bar and image viewer are added by app.js. Pages and experiences are listed in site.js. -->
-<script src="../site.js?v=9"></script>
-<script src="../app.js?v=9"></script>
+<script src="../site.js?v=10"></script>
+<script src="../app.js?v=10"></script>
 </body>
 </html>

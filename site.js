@@ -9,11 +9,13 @@ const PAGES = [
 ];
 
 /* Experiences, in order. id = file name in experiences/ without .html
-   Cover photo = images/<id>-1.jpg, or add cover: "name.jpg" */
+   Cover photo = images/<id>-1.jpg, or add cover: "name.jpg"
+   link: "https://..." makes the thumbnail open that site in a new tab instead of the page here */
 const EXPERIENCES = [
   { id: "faem", file: "faem_research", title: "Failure-Aware Episodic Memory", tag: "Research" },
-  { id: "suas", file: "suas_competition", title: "Autonomous Aircraft for SUAS", tag: "Competition" },
-  { id: "pqc", file: "post_quantum_crypto", title: "Post-Quantum Cryptography", tag: "Research" },
+  { id: "suas", file: "suas_competition", title: "Autonomous Aircraft for SUAS", tag: "Competition", cover: "skypiea.webp",
+    link: "https://umbc-suas-documentation.1872star.workers.dev/vehicles/skypiea/" },
+  { id: "pqc", file: "post_quantum_crypto", title: "Post-Quantum Cryptography", tag: "Research", cover: "PQC.jpeg" },
   { id: "c2pa", file: "c2pa_revocation", title: "C2PA Certificate Revocation", tag: "Research" },
   { id: "thrust-stand", file: "thrust_stand", title: "Dynamic Thrust Test Stand", tag: "Hardware" },
   { id: "enes101", file: "enes101_teaching", title: "Teaching ENES 101", tag: "Teaching", cover: "ENES101Class.jpg" },

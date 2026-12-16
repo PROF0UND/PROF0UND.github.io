@@ -121,6 +121,7 @@ a:focus-visible,button:focus-visible{outline:3px dashed var(--amber);outline-off
 .entry .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 .entry .gallery figure:first-child{grid-column:1/-1}
 .entry .gallery figure:first-child img{aspect-ratio:16/9}
+.entry .gallery figure:last-child:nth-child(even){grid-column:1/-1}
 .gallery figure[hidden]{display:none}
 .entry .gallery.whole figure img{object-fit:contain;background:#fff;aspect-ratio:4/3}
 .btn.repo{margin:0 0 12px}
@@ -156,6 +157,12 @@ a:focus-visible,button:focus-visible{outline:3px dashed var(--amber);outline-off
 /* ---------- image viewer ---------- */
 dialog.win{padding:3px;width:min(94vw,1000px);max-width:none;max-height:94vh;overflow:auto;color:var(--ink)}
 dialog.win::backdrop{background:rgba(20,15,50,.65)}
+@media (prefers-reduced-motion:no-preference){
+  dialog.win[open]{animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+  dialog.win[open]::backdrop{animation:fade .22s ease-out}
+}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.9)}}
+@keyframes fade{from{opacity:0}}
 dialog.popup{width:min(94vw,860px)}
 .soon{font-family:var(--mono);font-size:20px;text-align:center;margin:0;padding:48px 0}
 .viewer .body{text-align:center}

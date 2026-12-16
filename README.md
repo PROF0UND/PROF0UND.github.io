@@ -40,13 +40,13 @@ Save the photo in `images/` under the name below. Nothing else needs editing.
 | Why I joined (Home) | `why-1.jpg` (large), `why-2.jpg` to `why-5.jpg` (photo strip) |
 | Program areas (Home) | `research.jpg`, `globalperspectives.jpg`, `interdisciplinary.jpg`, `service.jpg`, `entrepenuer.jpg` (all added) |
 | Failure-Aware Episodic Memory | `faem-1.jpg` (poster, added), `faem-2.jpg` (Results), `faem-3.jpg` (Presenting the research) |
-| Autonomous Aircraft for SUAS | `suas-1.jpg` (The aircraft), `suas-2.jpg` (The team), `suas-3.jpg` (Aerial map) |
-| Post-Quantum Cryptography | `pqc-1.jpg` (Benchmark results), `pqc-2.jpg` (Presenting the research), `pqc-3.jpg` (The lab) |
+| Autonomous Aircraft for SUAS | `skypiea.webp` (added), `suas-2.jpg` (The team), `suas-3.jpg` (Aerial map) |
+| Post-Quantum Cryptography | `PQC.jpeg`, `PQC2.jpeg` (both added) |
 | C2PA Certificate Revocation | `c2pa-1.jpg` (poster, added) |
 | Dynamic Thrust Test Stand | `thrust-stand-1.jpg` (board render, added), `thrust-stand-2.jpg` (schematic, added), `thrust-stand-3.jpg` (the stand) |
 | Teaching ENES 101 | `ENES101_entireclass.jpg`, `ENES101Class.jpg` (also the cover), `enes101_comp.jpg` (all added) |
 
-Photo 1 of each experience is also its cover on the Experiences page, unless its line in `site.js` sets `cover: "name.jpg"`. When you open the site on your computer, empty spots show the file name they need. Online, empty gallery spots are hidden.
+Photo 1 of each experience is also its cover on the Experiences page, unless its line in `site.js` sets `cover: "name.jpg"`. Adding `link: "https://..."` to that line makes the thumbnail open another site. When you open the site on your computer, empty spots show the file name they need. Online, empty gallery spots are hidden.
 
 **A gallery** (clicking any image opens it full size with Prev/Next). Paste this inside any window and add one `<figure>` per photo (use `../images/` in an experience file):
 
@@ -99,7 +99,7 @@ Change the values at the top of `style.css`, e.g. `--desk` for the background or
 
 ## If a change doesn't show up
 
-Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=8` (to `?v=9`, and so on) in all the HTML files.
+Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=9` (to `?v=10`, and so on) in all the HTML files.
 
 ## Publishing on GitHub Pages (free)
 

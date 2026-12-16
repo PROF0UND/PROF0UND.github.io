@@ -12,6 +12,7 @@ site.js             list of pages and experiences (edit when you add one)
 style.css           colors, fonts, layout
 app.js              bottom bar, image viewer (no need to edit)
 images/             your photos
+docs/               PDFs and their page images
 ```
 
 To preview it, double-click `index.html` and it opens in your browser.
@@ -41,8 +42,8 @@ Save the photo in `images/` under the name below. Nothing else needs editing.
 | Failure-Aware Episodic Memory | `faem-1.jpg` (FAEM architecture), `faem-2.jpg` (Results), `faem-3.jpg` (Presenting the research) |
 | Autonomous Aircraft for SUAS | `suas-1.jpg` (The aircraft), `suas-2.jpg` (The team), `suas-3.jpg` (Aerial map) |
 | Post-Quantum Cryptography | `pqc-1.jpg` (Benchmark results), `pqc-2.jpg` (Presenting the research), `pqc-3.jpg` (The lab) |
-| Security Log Analysis | `technuf-1.jpg` (System diagram), `technuf-2.jpg` (The chatbot), `technuf-3.jpg` (The team) |
-| Dynamic Thrust Test Stand | `thrust-stand-1.jpg` (The test stand), `thrust-stand-2.jpg` (The circuit board), `thrust-stand-3.jpg` (KiCad design) |
+| C2PA Certificate Revocation | `c2pa-1.jpg` (poster, added) |
+| Dynamic Thrust Test Stand | `thrust-stand-1.jpg` (board render, added), `thrust-stand-2.jpg` (schematic, added), `thrust-stand-3.jpg` (the stand) |
 | Teaching ENES 101 | `enes101-1.jpg` (The class), `enes101-2.jpg` (Student projects), `enes101-3.jpg` (Final competition) |
 
 Photo 1 of each experience is also its cover on the Experiences page. When you open the site on your computer, empty spots show the file name they need. Online, empty gallery spots are hidden.
@@ -68,6 +69,12 @@ Photo 1 of each experience is also its cover on the Experiences page. When you o
 - Resize photos to about 1600 px on the long side so pages load fast. With ImageMagick:
   `mogrify -resize 1600x1600\> -quality 82 images/*.jpg`
 
+## Scrolling documents (slides, reports)
+
+`experiences/c2pa.html` shows slides and a report in scrolling windows. Each page is an image, e.g. `docs/c2pa/slide-1.webp`, and the window's `data-count` is the number of pages. If you change a PDF, its page images need to be exported again:
+
+`pdftoppm -r 150 -png docs/c2pa-report.pdf page`, then convert each to `.webp`.
+
 ## Adding an experience
 
 1. Copy `experiences/faem.html` to a new file in the same folder, e.g. `experiences/robot.html`.
@@ -92,12 +99,12 @@ Change the values at the top of `style.css`, e.g. `--desk` for the background or
 
 ## If a change doesn't show up
 
-Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=4` (to `?v=5`, and so on) in all the HTML files.
+Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=5` (to `?v=6`, and so on) in all the HTML files.
 
 ## Publishing on GitHub Pages (free)
 
 1. On GitHub, create a new **public** repository, e.g. `gcsp-portfolio`.
-2. On the empty repo page, click **uploading an existing file**. Drag in everything in this folder except your resume (it has your phone number on it), including the `experiences` and `images` folders, then click **Commit changes**.
+2. On the empty repo page, click **uploading an existing file**. Drag in everything in this folder except your resume (it has your phone number on it), including the `experiences`, `images` and `docs` folders, then click **Commit changes**.
 3. Go to **Settings → Pages**. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main**, folder to **/ (root)**, and click **Save**.
 4. After a minute or two, the site is live at `https://YOUR-USERNAME.github.io/gcsp-portfolio/`.
 

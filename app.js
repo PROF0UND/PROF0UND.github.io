@@ -31,6 +31,13 @@ document.querySelectorAll(".cards:not(.areas)").forEach(list => {
 <li><a href="${ROOT}experiences/${e.id}.html"><img src="${ROOT}images/${e.id}-1.jpg" alt=""><strong>${e.title}</strong><span>${e.tag}</span></a></li>`).join("");
 });
 
+/* ---------- scrolling document windows: one image per page ---------- */
+document.querySelectorAll(".pages").forEach(box => {
+  const { src, count, label } = box.dataset;
+  box.innerHTML = Array.from({ length: Number(count) }, (_, i) =>
+    `<figure><img src="${ROOT}${src}${i + 1}.webp" alt="${label} ${i + 1} of ${count}" loading="lazy"></figure>`).join("");
+});
+
 /* ---------- image viewer window ---------- */
 document.body.insertAdjacentHTML("beforeend", `
 <dialog class="win active viewer" id="viewer" aria-labelledby="t-viewer">
@@ -60,7 +67,7 @@ function fallback(img){
 }
 document.querySelectorAll("img").forEach(img => {
   img.addEventListener("error", () => fallback(img));
-  if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) fallback(img);
+  if (img.loading !== "lazy" && img.complete && img.naturalWidth === 0 && img.getAttribute("src")) fallback(img);
 });
 
 /* ---------- windows: click to focus, button to collapse ---------- */
@@ -88,6 +95,8 @@ function show(i){
   const fig = group[index];
   const img = fig.querySelector("img");
   const cap = fig.querySelector("figcaption");
+  viewer.classList.toggle("reading", !!fig.closest(".pages"));
+  viewer.scrollTop = 0;
   vImg.src = img.src;
   vImg.alt = img.alt;
   vCap.innerHTML = cap ? cap.innerHTML : "";

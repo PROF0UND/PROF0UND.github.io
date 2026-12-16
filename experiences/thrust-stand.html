@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
 </head>
 <body>
 <div class="desk">
@@ -31,29 +31,32 @@
    <div class="body">
     <article class="entry">
      <h3>Dynamic Thrust Test Stand</h3>
-     <p class="prompt">ESP32 &middot; KiCad</p>
+     <p class="prompt">UMBC AIAA team project &middot; ESP32 &middot; KiCad</p>
      <p>A custom 4-layer circuit board that measures how much thrust a motor and propeller produce.</p>
+     <a class="btn repo" href="https://github.com/umbc-aiaa/DTTS-V2-Hardware-Design">View the design on GitHub</a>
 
-     <!-- Photos: save each one under the file name shown here, in images/. -->
-     <div class="gallery">
+     <!-- Photos: save each one under the file name shown here, in images/. "whole" shows images uncropped. -->
+     <div class="gallery whole">
       <figure>
-       <img src="../images/thrust-stand-1.jpg" alt="The test stand">
+       <img src="../images/thrust-stand-1.jpg" alt="3D render of the green DTTS circuit board with the UMBC logo">
+       <figcaption>Board render (DTTS V2)</figcaption>
+      </figure>
+      <figure>
+       <img src="../images/thrust-stand-2.jpg" alt="Circuit schematic of the DTTS V2 board">
+       <figcaption>Schematic</figcaption>
+      </figure>
+      <figure>
+       <img src="../images/thrust-stand-3.jpg" alt="The finished test stand">
        <figcaption>The test stand</figcaption>
-      </figure>
-      <figure>
-       <img src="../images/thrust-stand-2.jpg" alt="The circuit board">
-       <figcaption>The circuit board</figcaption>
-      </figure>
-      <figure>
-       <img src="../images/thrust-stand-3.jpg" alt="KiCad design">
-       <figcaption>KiCad design</figcaption>
       </figure>
      </div>
 
      <ul>
-      <li>Designed the board in KiCad.</li>
-      <li>Soldered and tested it in stages.</li>
+      <li>Measures thrust, battery voltage, and current, and sends the readings over WiFi.</li>
+      <li>Runs from the motor's own battery, up to 50 V and 90 A.</li>
+      <li>I soldered components and tested the board in stages.</li>
      </ul>
+     <p class="prompt">Schematic by Murali I. and Karam B., UMBC AIAA.</p>
     </article>
    </div>
   </section>
@@ -63,7 +66,7 @@
 
 </div>
 <!-- The bottom bar and image viewer are added by app.js. Pages and experiences are listed in site.js. -->
-<script src="../site.js?v=4"></script>
-<script src="../app.js?v=4"></script>
+<script src="../site.js?v=5"></script>
+<script src="../app.js?v=5"></script>
 </body>
 </html>

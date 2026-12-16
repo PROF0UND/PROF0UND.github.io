@@ -122,6 +122,8 @@ a:focus-visible,button:focus-visible{outline:3px dashed var(--amber);outline-off
 .entry .gallery figure:first-child{grid-column:1/-1}
 .entry .gallery figure:first-child img{aspect-ratio:16/9}
 .gallery figure[hidden]{display:none}
+.entry .gallery.whole figure img{object-fit:contain;background:#fff;aspect-ratio:4/3}
+.btn.repo{margin:0 0 12px}
 .takeaway{border-left:4px solid var(--pink);padding-left:12px;font-weight:600}
 
 /* ---------- gallery (use anywhere) ---------- */
@@ -130,6 +132,23 @@ a:focus-visible,button:focus-visible{outline:3px dashed var(--amber);outline-off
 .gallery .open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--gray-lt)}
 .gallery figcaption{font-family:var(--mono);font-size:12px;line-height:1.4;padding:6px 2px 2px}
+
+/* ---------- poster + document windows (see experiences/c2pa.html) ---------- */
+.grid.wide{max-width:1500px}
+.s3{grid-column:span 3}.s9{grid-column:span 9}
+.poster .body{padding:0}
+.poster .gallery{display:block;margin:0}
+.poster .gallery figure{padding:0;border:0}
+.doc .body{padding:0}
+.doc-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--gray);font-family:var(--mono);font-size:13px;border-bottom:2px solid var(--gray-dk)}
+.doc-bar .btn{margin:0;padding:3px 10px;font-size:13px}
+.pages.gallery{display:block;height:520px;overflow-y:auto;margin:0;padding:12px;background:var(--gray-dk)}
+.pages:focus-visible{outline:3px dashed var(--amber);outline-offset:-3px}
+.pages.gallery figure{padding:0;border:0;margin:0 0 12px}
+.pages.gallery figure:last-child{margin-bottom:0}
+.pages.gallery img{aspect-ratio:16/9;object-fit:contain;background:#fff}
+.pages.reports img{aspect-ratio:17/22}
+.viewer.reading img{width:100%;max-height:none}
 
 /* ---------- image viewer ---------- */
 dialog.viewer{padding:3px;width:min(94vw,1000px);max-width:none;max-height:94vh;overflow:auto;color:var(--ink)}
@@ -168,10 +187,14 @@ dialog.viewer::backdrop{background:rgba(20,15,50,.65)}
 .ws[aria-current=page] b{color:#fff}
 .clock{font-family:var(--mono);font-size:14px;padding:5px 10px;background:var(--cream);border:2px solid;border-color:var(--gray-dk) var(--gray-lt) var(--gray-lt) var(--gray-dk)}
 
+@media (max-width:1100px){
+  .wide .s9,.wide .s3{grid-column:span 12}
+}
 @media (max-width:780px){
   .workspace{padding:12px}
   .grid{gap:14px}
-  .s4,.s5,.s6,.s7,.s8,.s12{grid-column:span 12}
+  .s3,.s4,.s5,.s6,.s7,.s8,.s9,.s12{grid-column:span 12}
+  .pages.gallery{height:65vh}
   .body{padding:14px}
   .body ul.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .about-me{grid-template-columns:1fr}

@@ -14,7 +14,7 @@ const EXPERIENCES = [
   { id: "faem", file: "faem_research", title: "Failure-Aware Episodic Memory", tag: "Research" },
   { id: "suas", file: "suas_competition", title: "Autonomous Aircraft for SUAS", tag: "Competition" },
   { id: "pqc", file: "post_quantum_crypto", title: "Post-Quantum Cryptography", tag: "Research" },
-  { id: "technuf", file: "technuf_internship", title: "Security Log Analysis", tag: "Internship" },
+  { id: "c2pa", file: "c2pa_revocation", title: "C2PA Certificate Revocation", tag: "Research" },
   { id: "thrust-stand", file: "thrust_stand", title: "Dynamic Thrust Test Stand", tag: "Hardware" },
   { id: "enes101", file: "enes101_teaching", title: "Teaching ENES 101", tag: "Teaching" },
 ];

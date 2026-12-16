@@ -36,9 +36,9 @@ Save the photo in `images/` under the name below. Nothing else needs editing.
 | Photo | File names |
 |---|---|
 | Headshot, About me | `headshot.jpg`, `about.jpg` (both added) |
-| GCSP logo (Home) | `gcsp-logo.png` |
+| GCSP logo (Home) | `gcsplogo.jpg` (added) |
 | Why I joined (Home) | `why-1.jpg` (large), `why-2.jpg` to `why-5.jpg` (photo strip) |
-| Program areas (Home) | `area-research.jpg`, `area-global.jpg`, `area-interdisciplinary.jpg`, `area-service.jpg`, `area-entrepreneurship.jpg` |
+| Program areas (Home) | `research.jpg`, `globalperspectives.jpg`, `interdisciplinary.jpg`, `service.jpg`, `entrepenuer.jpg` (all added) |
 | Failure-Aware Episodic Memory | `faem-1.jpg` (poster, added), `faem-2.jpg` (Results), `faem-3.jpg` (Presenting the research) |
 | Autonomous Aircraft for SUAS | `suas-1.jpg` (The aircraft), `suas-2.jpg` (The team), `suas-3.jpg` (Aerial map) |
 | Post-Quantum Cryptography | `pqc-1.jpg` (Benchmark results), `pqc-2.jpg` (Presenting the research), `pqc-3.jpg` (The lab) |

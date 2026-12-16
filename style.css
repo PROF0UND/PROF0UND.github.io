@@ -55,7 +55,8 @@ button.tb:active,.btn:active{border-color:var(--gray-dk) var(--gray-lt) var(--gr
 .prompt{font-family:var(--mono);font-size:14px;color:var(--gray-dk);margin:0 0 10px}
 .prompt b{color:var(--pink)}
 a{color:#3a2f8a}a:hover{color:var(--pink)}
-a:focus-visible,button:focus-visible{outline:3px dashed var(--amber);outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:0;box-shadow:0 0 0 6px var(--amber)}
+.cards i{font-style:normal}
 .btn{display:inline-block;font-family:var(--mono);font-size:14px;background:var(--gray);color:var(--ink);padding:6px 12px;margin-top:8px;cursor:pointer;text-decoration:none;border:2px solid;border-color:var(--gray-lt) var(--gray-dk) var(--gray-dk) var(--gray-lt)}
 .btn:hover{color:var(--ink);background:var(--gray-lt)}
 
@@ -207,7 +208,7 @@ dialog.popup{width:min(94vw,860px)}
 .ws-group{display:flex;flex-wrap:wrap;gap:8px;flex:1}
 .ws{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--gray);padding:7px 14px;text-decoration:none;border:2px solid;border-color:var(--gray-lt) var(--gray-dk) var(--gray-dk) var(--gray-lt)}
 .ws:hover{color:var(--ink);background:var(--gray-lt)}
-.ws b{color:var(--pink);margin-right:6px}
+.ws b{color:#7a1f47;margin-right:6px}
 .ws[aria-current=page]{background:var(--pink);color:#fff;border-color:var(--gray-dk) var(--gray-lt) var(--gray-lt) var(--gray-dk)}
 .ws[aria-current=page] b{color:#fff}
 .clock{font-family:var(--mono);font-size:14px;padding:5px 10px;background:var(--cream);border:2px solid;border-color:var(--gray-dk) var(--gray-lt) var(--gray-lt) var(--gray-dk)}

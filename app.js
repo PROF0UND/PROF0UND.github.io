@@ -27,7 +27,7 @@ document.querySelectorAll(".files").forEach(list => {
 <li><a href="${ROOT}experiences/${e.id}.html"${e.id === entryId ? ' aria-current="page"' : ""}><span class="ico" aria-hidden="true">&#9636;</span>${e.file}</a></li>`).join("");
 });
 const cards = list => list.map(e => `
-<li><a href="${e.link || `${ROOT}experiences/${e.id}.html`}"${e.link ? ' target="_blank" rel="noopener"' : ""}><img src="${ROOT}images/${e.cover || `${e.id}-1.jpg`}" alt=""><strong>${e.title}</strong><span>${e.tag}${e.link ? " &#8599;" : ""}</span></a></li>`).join("");
+<li><a href="${e.link || `${ROOT}experiences/${e.id}.html`}"${e.link ? ' target="_blank" rel="noopener"' : ""}><img src="${ROOT}images/${e.cover || `${e.id}-1.jpg`}" alt="${e.alt || ""}"><strong>${e.title}</strong><span>${e.tag}${e.link ? ` <i aria-hidden="true">&#8599;</i><em class="sr-only">(opens in a new tab)</em>` : ""}</span></a></li>`).join("");
 document.querySelectorAll(".cards:not(.areas)").forEach(list => { list.innerHTML = cards(EXPERIENCES); });
 
 /* ---------- program area popups (Home) ---------- */
@@ -52,9 +52,10 @@ document.querySelectorAll("[data-area]").forEach(link => {
 
 /* ---------- scrolling document windows: one image per page ---------- */
 document.querySelectorAll(".pages").forEach(box => {
-  const { src, count, label } = box.dataset;
+  const { src, count, label, alts } = box.dataset;
+  const texts = alts ? JSON.parse(document.getElementById(alts).textContent) : [];
   box.innerHTML = Array.from({ length: Number(count) }, (_, i) =>
-    `<figure><img src="${ROOT}${src}${i + 1}.webp" alt="${label} ${i + 1} of ${count}" loading="lazy"></figure>`).join("");
+    `<figure><img src="${ROOT}${src}${i + 1}.webp" alt="${label} ${i + 1} of ${count}${texts[i] ? ": " + texts[i].replace(/"/g, "&quot;") : ""}" loading="lazy"></figure>`).join("");
 });
 
 /* ---------- image viewer window ---------- */
@@ -96,6 +97,7 @@ document.querySelectorAll(".workspace .win").forEach(w => {
     w.classList.add("active");
   });
 });
+document.querySelectorAll("button.tb.min").forEach(b => b.setAttribute("aria-label", "Show or hide " + b.closest(".title").querySelector("h2").textContent));
 document.querySelectorAll("button.tb.min").forEach(b => b.addEventListener("click", () => {
   const collapsed = b.closest(".win").classList.toggle("collapsed");
   b.setAttribute("aria-expanded", String(!collapsed));

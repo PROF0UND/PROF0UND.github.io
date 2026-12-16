@@ -75,6 +75,10 @@ Photo 1 of each experience is also its cover on the Experiences page, unless its
 
 `pdftoppm -r 150 -png docs/c2pa-report.pdf page`, then convert each to `.webp`.
 
+## Alt text
+
+Every image needs an `alt="..."` that says what it shows, for people who use screen readers. Update it when you swap a photo. Cover photos use `alt` in `site.js`. Slides and report pages use the two lists at the bottom of `experiences/c2pa.html`.
+
 ## Adding an experience
 
 1. Copy `experiences/faem.html` to a new file in the same folder, e.g. `experiences/robot.html`.
@@ -99,7 +103,7 @@ Change the values at the top of `style.css`, e.g. `--desk` for the background or
 
 ## If a change doesn't show up
 
-Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=11` (to `?v=12`, and so on) in all the HTML files.
+Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=12` (to `?v=13`, and so on) in all the HTML files.
 
 ## Publishing on GitHub Pages (free)
 

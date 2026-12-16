@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=11">
+<link rel="stylesheet" href="../style.css?v=12">
 </head>
 <body>
 <div class="desk">
@@ -22,7 +22,7 @@
    <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-poster">c2pa_poster.bmp</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
    <div class="body">
     <div class="gallery">
-     <figure><img src="../images/c2pa-1.jpg" alt="Research poster: Google's C2PA Implementation Violates Privacy Claims"></figure>
+     <figure><img src="../images/c2pa-1.jpg" alt="Research poster titled Google's C2PA Implementation Violates Privacy Claims. A diagram shows a photo being taken on a Pixel 10, the phone submitting hardware proof, and Google verifying it. The poster says Remote Key Provisioning is anonymous to apps but not to Google. The main points are explained on this page."></figure>
     </div>
    </div>
   </section>
@@ -57,7 +57,7 @@
       <p>AI can now make fake photos that look real. C2PA is an industry standard that helps people check where a photo came from.</p>
       <p>When a Pixel 10 takes a picture, it attaches a signed record. Anyone can check that signature later.</p>
      </div>
-     <div class="gallery"><figure><img src="../images/c2pa-workflow.webp" alt="Five steps: create content, create manifest, sign, embed, verify"><figcaption>How C2PA signs a photo</figcaption></figure></div>
+     <div class="gallery"><figure><img src="../images/c2pa-workflow.webp" alt="Diagram of five steps: create content, create manifest, sign with a certificate, embed in the file, and verify the signature"><figcaption>How C2PA signs a photo</figcaption></figure></div>
     </section>
     <section class="row">
      <div>
@@ -65,7 +65,7 @@
       <p>A signature only helps if bad ones can be cancelled, or revoked. Cancelling one photo's certificate does not stop a hacked phone from getting another and signing more fakes.</p>
       <p>Blocking the whole phone would stop the abuse. But that means someone has to recognize the phone, which raises a privacy question.</p>
      </div>
-     <div class="gallery"><figure><img src="../images/c2pa-revocation.webp" alt="Comparison of revoking a device certificate and revoking individual image certificates"><figcaption>The tradeoff: stop the abuse or protect privacy</figcaption></figure></div>
+     <div class="gallery"><figure><img src="../images/c2pa-revocation.webp" alt="Two scenarios. Revoking the device's certificate stops repeated abuse but creates a privacy risk. Revoking each image's certificate preserves privacy but does not stop repeated abuse."><figcaption>The tradeoff: stop the abuse or protect privacy</figcaption></figure></div>
     </section>
     <section class="row">
      <div>
@@ -73,7 +73,7 @@
       <p>We rebuilt the steps a Pixel follows to get its signing certificates from Google.</p>
       <p>Building on work by security researcher David Buchanan, we used a rooted Pixel 10 Pro to sign images that its camera never took. The certificates were real and issued by Google.</p>
      </div>
-     <div class="gallery"><figure><img src="../images/c2pa-enroll.webp" alt="A Pixel sends an attestation chain and signing request to a Google API, which returns a C2PA certificate"><figcaption>How a Pixel asks Google for a certificate</figcaption></figure></div>
+     <div class="gallery"><figure><img src="../images/c2pa-enroll.webp" alt="Diagram: a Google Pixel sends an attestation chain and certificate signing request to a Google API, which sends back a C2PA certificate"><figcaption>How a Pixel asks Google for a certificate</figcaption></figure></div>
     </section>
     <section class="row">
      <div>
@@ -81,7 +81,7 @@
       <p>We also modeled the process in CPSA, a tool that searches for every way a protocol could play out, including with an attacker on the network.</p>
       <p>Our model did not guarantee that each signing request came from the real camera app. Keeping a key secret is not the same as controlling who can use it.</p>
      </div>
-     <div class="gallery"><figure><img src="../images/c2pa-cpsa.webp" alt="Two protocol diagrams: the intended ten-step workflow and the shape CPSA found"><figcaption>The steps we expected (left) and what CPSA found (right)</figcaption></figure></div>
+     <div class="gallery"><figure><img src="../images/c2pa-cpsa.webp" alt="Two sequence diagrams between the Pixel, the Google service, and StrongBox. The intended workflow has ten ordered steps. The one CPSA found has six, and does not require every message to come from the Pixel app."><figcaption>The steps we expected (left) and what CPSA found (right)</figcaption></figure></div>
     </section>
     <section class="row">
      <div>
@@ -90,7 +90,7 @@
       <p>Google may therefore be able to link certificates to one phone. We could not see Google's internal records, so we have not shown that it does.</p>
       <p>The same link could also be useful: Google might be able to block a hacked phone without revealing its identity to the public.</p>
      </div>
-     <div class="gallery"><figure><img src="../images/c2pa-rkp.webp" alt="Two phones each send a unique device secret to Google's RKP server and receive their own keys"><figcaption>Google's server gives each phone its own keys</figcaption></figure></div>
+     <div class="gallery"><figure><img src="../images/c2pa-rkp.webp" alt="Diagram: Phone A and Phone B each send their unique device secret (UDS) to Google's RKP server and get back their own attestation keys. The server keeps a list of which keys went to which phone."><figcaption>Google's server gives each phone its own keys</figcaption></figure></div>
     </section>
    </div>
   </section>
@@ -105,15 +105,15 @@
       <p>Next, I watched the pool of RKP certificates stored on the phone. I found that it gives each app its own leaf certificate. By posing as many different apps, I was able to use up the pool.</p>
       <p>I also set up a proxy to intercept the phone's RKP traffic with Google. I tried to decrypt it and could not, so what the phone and Google say to each other there is still an open question.</p>
      </div>
-     <div class="gallery"><figure><img src="../images/C2PA_team.jpg" alt="Shrikant and three others standing beside the C2PA research poster"><figcaption>With my team and our poster</figcaption></figure></div>
+     <div class="gallery"><figure><img src="../images/C2PA_team.jpg" alt="Shrikant and three others smiling beside their C2PA research poster on an easel"><figcaption>With my team and our poster</figcaption></figure></div>
     </section>
     <section class="row">
      <div>
       <h3>What It Taught Me</h3>
-      <p>I talked about this work with <a href="https://www.hackerfactor.com/" target="_blank" rel="noopener">Dr. Neal Krawetz</a> of Hacker Factor, who studies C2PA's weaknesses.</p>
+      <p>I talked about this work with <a href="https://www.hackerfactor.com/" target="_blank" rel="noopener">Dr. Neal Krawetz<span class="sr-only"> (opens in a new tab)</span></a> of Hacker Factor, who studies C2PA's weaknesses.</p>
       <p>This project showed me that there is a thriving community of people who find security flaws. Most of them are like-minded and simply enjoy the hunt. They share what they find, and others build on it, just as we built on David Buchanan's work.</p>
      </div>
-     <div class="gallery"><figure><img src="../images/withDrNeal.jpg" alt="Shrikant and Dr. Neal Krawetz wearing SSR 2026 badges" style="aspect-ratio:5/4;object-position:50% 45%"><figcaption>With Dr. Neal Krawetz at SSR 2026</figcaption></figure></div>
+     <div class="gallery"><figure><img src="../images/withDrNeal.jpg" alt="Shrikant and Dr. Neal Krawetz standing together in a conference room, wearing SSR 2026 badges" style="aspect-ratio:5/4;object-position:50% 45%"><figcaption>With Dr. Neal Krawetz at SSR 2026</figcaption></figure></div>
     </section>
     <section class="row">
      <div>
@@ -125,7 +125,7 @@
       <figcaption>New CVEs published per year</figcaption>
       <div><span>2015</span><i style="width:5.4%"></i><b>6,494</b></div>
       <div><span>2026</span><i style="width:100%"></i><b>120,034</b></div>
-      <p>2026 is counted through December 16. Rejected entries are left out. Source: <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">National Vulnerability Database</a>.</p>
+      <p>2026 is counted through December 16. Rejected entries are left out. Source: <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">National Vulnerability Database<span class="sr-only"> (opens in a new tab)</span></a>.</p>
      </figure>
     </section>
    </div>
@@ -145,7 +145,7 @@
    <div class="body">
     <div class="doc-bar"><span>27 slides</span><a class="btn" href="../docs/c2pa-slides.pdf">Open PDF</a></div>
     <!-- Shows docs/c2pa/slide-1.webp to slide-27.webp -->
-    <div class="pages gallery slides" data-src="docs/c2pa/slide-" data-count="27" data-label="Slide" tabindex="0" role="region" aria-label="c2pa_slides, scrollable"></div>
+    <div class="pages gallery slides" data-src="docs/c2pa/slide-" data-count="27" data-label="Slide" data-alts="alt-slides" tabindex="0" role="region" aria-label="c2pa_slides, scrollable"></div>
    </div>
   </section>
 
@@ -154,7 +154,7 @@
    <div class="body">
     <div class="doc-bar"><span>22 pages</span><a class="btn" href="../docs/c2pa-report.pdf">Open PDF</a></div>
     <!-- Shows docs/c2pa/report-1.webp to report-22.webp -->
-    <div class="pages gallery reports" data-src="docs/c2pa/report-" data-count="22" data-label="Report page" tabindex="0" role="region" aria-label="c2pa_final_report, scrollable"></div>
+    <div class="pages gallery reports" data-src="docs/c2pa/report-" data-count="22" data-label="Report page" data-alts="alt-report" tabindex="0" role="region" aria-label="c2pa_final_report, scrollable"></div>
    </div>
   </section>
 
@@ -162,8 +162,66 @@
 </main>
 
 </div>
+<!-- Alt text for each slide and report page, in order. -->
+<script type="application/json" id="alt-slides">
+[
+ "Title slide: Analysis of C2PA Certificate Revocation on Google Pixel Devices, October 14, 2026",
+ "Research Merit: first formal methods analysis of Google's C2PA certificate acquisition, first third-party analysis of its privacy claim, and how Android hardware attestation, RKP, and C2PA relate",
+ "Does Google Violate Privacy? Privacy means anonymity and unlinkability. The research suggests Google violates these claims.",
+ "Media Provenance: AI makes realistic fakes. Provenance records how an image was made. A Content Credentials panel is shown as an example.",
+ "C2PA Protocol: five steps, which are create content, create manifest, sign, embed, and verify",
+ "Real or AI: a fake 1959 newspaper front page with a photo of a raccoon working at a laptop",
+ "Real or AI? The same fake newspaper beside its C2PA data, which says a Google Pixel took the image. This is where revocation comes in.",
+ "Certificate Revocation: invalidating certificates that can no longer be trusted. Two identical cat photos, one marked valid and one revoked.",
+ "Online Certificate Status Protocol (OCSP): a verifier sends an image's certificate number to a server, which replies valid, revoked, or unknown",
+ "Two Scenarios of Revocation: revoking a device stops abuse but risks privacy, while revoking single images keeps privacy but does not stop abuse",
+ "Privacy Claim: a Google Security Blog quote promising that no image or group of images can be related to one another or the person who created them",
+ "Retr0id's Pixel C2PA Exploit: researcher David Buchanan wrote a script that signs fake images on Google Pixel devices",
+ "Retr0id's Generated Falsified Images: frogs holding signs in a forest, and a cartoon rabbit video labeled as captured with a camera",
+ "Steps 1 and 2: the Pixel sends an attestation request, and the Google API returns a nonce and expiry",
+ "Steps 3 and 4: the Pixel sends its attestation chain and certificate signing request, and the Google API returns a C2PA certificate",
+ "Certificate Chains: attestation leaf, StrongBox intermediate, StrongBox attestation, and hardware attestation, linked in order",
+ "Certificate Source, Remote Key Provisioning: the Pixel sends a unique device secret to Google's RKP server and receives attestation keys, which the camera uses",
+ "RKP is Not Anonymous to Google: two phones send their own device secrets, and the server lists which keys belong to which phone",
+ "RKP is Not Anonymous to Google: the attestation leaf from Phone A matches Phone A's entry on Google's server",
+ "Implications on revocation: the private by design claim holds only against outsiders, and it costs the ability to shut down repeat forgers",
+ "Formal Methods Analysis with CPSA: an attacker who controls the network but cannot break cryptography, plus the model's assumptions",
+ "CPSA Model: the intended workflow beside the one CPSA discovered, with possible message relay, man-in-the-middle, and unauthorized signing",
+ "Potential Network Vulnerability: an attacker sits between the Google Pixel and the Google API",
+ "Next Steps: network security tests, comparing attestation chains across devices, and extending the CPSA models",
+ "Previous Work: references to Aldoseri on remote attestation protocols and Buchanan on C2PA cameras",
+ "Questions? Contact emails for the four team members",
+ "Thank You"
+]
+</script>
+<script type="application/json" id="alt-report">
+[
+ "Title, abstract, and introduction",
+ "Broader impacts and intellectual merit",
+ "Background",
+ "Background: certificate revocation, and revoking a device's signing certificate",
+ "Background: revoking image certificates, short-lived certificates, and whole devices",
+ "Background: Android hardware attestation and Remote Key Provisioning",
+ "Previous work",
+ "Problem statement",
+ "Adversarial model",
+ "Methods",
+ "Results",
+ "Results, continued, and start of the analysis",
+ "Figure 1, the intended Pixel C2PA workflow",
+ "Figure 2, the workflow CPSA discovered",
+ "Analysis: privacy implications of Remote Key Provisioning and device-level revocation",
+ "Discussion",
+ "Limitations, open problems, and future work",
+ "Conclusion and references",
+ "References and acknowledgments",
+ "Appendix: list of acronyms, and definitions",
+ "Appendix: definitions, continued",
+ "Table of contents"
+]
+</script>
 <!-- The bottom bar and image viewer are added by app.js. Pages and experiences are listed in site.js. -->
-<script src="../site.js?v=11"></script>
-<script src="../app.js?v=11"></script>
+<script src="../site.js?v=12"></script>
+<script src="../app.js?v=12"></script>
 </body>
 </html>

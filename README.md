@@ -42,7 +42,7 @@ Save the photo in `images/` under the name below. Nothing else needs editing.
 | Failure-Aware Episodic Memory | `faem-1.jpg` (poster, added), `faem-2.jpg` (Results), `faem-3.jpg` (Presenting the research) |
 | Autonomous Aircraft for SUAS | `skypiea.webp` (added), `suas-2.jpg` (The team), `suas-3.jpg` (Aerial map) |
 | Post-Quantum Cryptography | `PQC.jpeg`, `PQC2.jpeg` (both added) |
-| C2PA Certificate Revocation | `c2pa-1.jpg` (poster), `c2pa-workflow`, `-revocation`, `-enroll`, `-cpsa`, `-rkp` `.webp` (from the slides, all added) |
+| C2PA Certificate Revocation | `c2pa-1.jpg` (poster), `c2pa-workflow`, `-revocation`, `-enroll`, `-cpsa`, `-rkp` `.webp` (from the slides), `C2PA_team.jpg`, `withDrNeal.jpg` (all added) |
 | Dynamic Thrust Test Stand | `thrust-stand-1.jpg` (board render, added), `thrust-stand-2.jpg` (schematic, added), `thrust-stand-3.jpg` (the stand) |
 | Teaching ENES 101 | `ENES101_entireclass.jpg`, `ENES101Class.jpg` (also the cover), `enes101_comp.jpg` (all added) |
 
@@ -99,7 +99,7 @@ Change the values at the top of `style.css`, e.g. `--desk` for the background or
 
 ## If a change doesn't show up
 
-Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=10` (to `?v=11`, and so on) in all the HTML files.
+Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=11` (to `?v=12`, and so on) in all the HTML files.
 
 ## Publishing on GitHub Pages (free)
 

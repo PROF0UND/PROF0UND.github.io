@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=10">
+<link rel="stylesheet" href="../style.css?v=11">
 </head>
 <body>
 <div class="desk">
@@ -41,6 +41,7 @@
      </ul>
      <p class="prompt">With Krishna M Chaulagain, Lorena Sarasua-Fernandez, and Ilya Shchelokov. Mentored by Dr. Edward Zieglar (NSA) and Dr. Alan T. Sherman (UMBC).</p>
      <a class="btn" href="#story">Read the full story</a>
+     <a class="btn" href="#reflection">Read my reflection</a>
      <a class="btn" href="../docs/c2pa-poster.pdf">Open poster PDF</a>
      <a class="btn" href="../experiences.html">&lt; All experiences</a>
     </article>
@@ -94,16 +95,43 @@
    </div>
   </section>
 
-  <section class="win s6" aria-labelledby="t-link">
-   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-link">secure_cyberspace.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
-   <div class="body">
-    <h3>Connection to Secure Cyberspace</h3>
-    <p>People need a way to tell real photos from fakes, and that system has to be secure and honest about privacy.</p>
-    <p>Our work suggests a system could block hacked phones and still protect the public's privacy. It should also say clearly who can identify a device.</p>
+  <section class="win s12 active" id="reflection" aria-labelledby="t-reflection">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-reflection">reflection.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body story">
+    <section class="row">
+     <div>
+      <h3>Reflection: My Part</h3>
+      <p>I worked on Remote Key Provisioning (RKP), the system that gives each Pixel its attestation certificates. I rooted a Pixel and got a script working that signs images with real C2PA certificates.</p>
+      <p>Next, I watched the pool of RKP certificates stored on the phone. I found that it gives each app its own leaf certificate. By posing as many different apps, I was able to use up the pool.</p>
+      <p>I also set up a proxy to intercept the phone's RKP traffic with Google. I tried to decrypt it and could not, so what the phone and Google say to each other there is still an open question.</p>
+     </div>
+     <div class="gallery"><figure><img src="../images/C2PA_team.jpg" alt="Shrikant and three others standing beside the C2PA research poster"><figcaption>With my team and our poster</figcaption></figure></div>
+    </section>
+    <section class="row">
+     <div>
+      <h3>What It Taught Me</h3>
+      <p>I talked about this work with <a href="https://www.hackerfactor.com/" target="_blank" rel="noopener">Dr. Neal Krawetz</a> of Hacker Factor, who studies C2PA's weaknesses.</p>
+      <p>This project showed me that there is a thriving community of people who find security flaws. Most of them are like-minded and simply enjoy the hunt. They share what they find, and others build on it, just as we built on David Buchanan's work.</p>
+     </div>
+     <div class="gallery"><figure><img src="../images/withDrNeal.jpg" alt="Shrikant and Dr. Neal Krawetz wearing SSR 2026 badges" style="aspect-ratio:5/4;object-position:50% 45%"><figcaption>With Dr. Neal Krawetz at SSR 2026</figcaption></figure></div>
+    </section>
+    <section class="row">
+     <div>
+      <h3>Connection to Secure Cyberspace</h3>
+      <p>I also saw how quickly AI can help find these flaws. The number of publicly reported vulnerabilities (CVEs) is about 18 times what it was in 2015. AI is not the only reason, but it is speeding things up for defenders and attackers alike.</p>
+      <p>Securing cyberspace depends on that community. The faster flaws can be found, the more it matters that people who want to fix them find them first.</p>
+     </div>
+     <figure class="bars">
+      <figcaption>New CVEs published per year</figcaption>
+      <div><span>2015</span><i style="width:5.4%"></i><b>6,494</b></div>
+      <div><span>2026</span><i style="width:100%"></i><b>120,034</b></div>
+      <p>2026 is counted through December 16. Rejected entries are left out. Source: <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">National Vulnerability Database</a>.</p>
+     </figure>
+    </section>
    </div>
   </section>
 
-  <section class="win s6" aria-labelledby="t-next">
+  <section class="win s12" aria-labelledby="t-next">
    <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-next">whats_next.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
    <div class="body">
     <h3>Where It Is Now</h3>
@@ -135,7 +163,7 @@
 
 </div>
 <!-- The bottom bar and image viewer are added by app.js. Pages and experiences are listed in site.js. -->
-<script src="../site.js?v=10"></script>
-<script src="../app.js?v=10"></script>
+<script src="../site.js?v=11"></script>
+<script src="../app.js?v=11"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@ document.querySelectorAll(".files").forEach(list => {
   list.innerHTML = EXPERIENCES.map(e => `
 <li><a href="${ROOT}experiences/${e.id}.html"${e.id === entryId ? ' aria-current="page"' : ""}><span class="ico" aria-hidden="true">&#9636;</span>${e.file}</a></li>`).join("");
 });
-document.querySelectorAll(".cards").forEach(list => {
+document.querySelectorAll(".cards:not(.areas)").forEach(list => {
   list.innerHTML = EXPERIENCES.map(e => `
 <li><a href="${ROOT}experiences/${e.id}.html"><img src="${ROOT}images/${e.id}-1.jpg" alt=""><strong>${e.title}</strong><span>${e.tag}</span></a></li>`).join("");
 });

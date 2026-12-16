@@ -9,15 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="desk">
 <h1 class="sr-only">Shrikant Bhatnagar | GCSP E-Portfolio</h1>
 
-<main class="workspace" aria-label="Home">
- <div class="grid">
+<main class="workspace home" aria-label="Home">
 
+<!-- ===== 1. ABOUT ME ===== -->
+<div class="band">
+ <div class="grid">
   <section class="win s4" aria-labelledby="t-photo">
    <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-photo">scholar.bmp</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
    <div class="body">
@@ -25,25 +27,14 @@
     <p class="caption"><strong>Shrikant Bhatnagar</strong><br>Computer Engineering<br>UMBC &middot; 2028</p>
    </div>
   </section>
-
-  <div class="s8 stack">
-  <section class="win active" aria-labelledby="t-gc">
-   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-gc">grand_challenge.exe</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
-   <div class="body">
-    <p class="prompt">My NAE Grand Challenge</p>
-    <h3>Secure Cyberspace</h3>
-    <p>Hospitals, power grids, and vehicles all run on networked systems. I work on finding their weaknesses before attackers do.</p>
-    <p>I joined the Grand Challenges Scholars Program to connect that work to a larger problem, and to ask who it affects.</p>
-    <a class="btn" href="experiences.html">See my work</a>
-   </div>
-  </section>
-  <section class="win" aria-labelledby="t-about">
+  <section class="win s8 active" aria-labelledby="t-about">
    <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-about">about_me.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
    <div class="body">
+    <h3>About Me</h3>
+    <p>I'm a Computer Engineering student at UMBC. I research how AI agents can find security weaknesses, and I build autonomous aircraft.</p>
     <div class="about-me">
      <div class="photo"><img src="images/about.jpg" alt="Shrikant leaning against a small propeller plane"></div>
      <ul>
-      <li>Security researcher</li>
       <li>CWIT Cyber Scholar</li>
       <li>Vice President, AIAA at UMBC</li>
       <li>ENES 101 teaching assistant</li>
@@ -51,14 +42,98 @@
     </div>
    </div>
   </section>
-  </div>
-
  </div>
+</div>
+
+<!-- ===== 2. WHAT IS GCSP? ===== -->
+<div class="band tint">
+ <div class="grid middle">
+  <section class="win s4" aria-labelledby="t-logo">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-logo">gcsp_logo.bmp</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body">
+    <!-- Logo: save it as images/gcsp-logo.png -->
+    <div class="logo"><img src="images/gcsp-logo.png" alt="UMBC Grand Challenge Scholars Program logo"></div>
+   </div>
+  </section>
+  <section class="win s8 active" aria-labelledby="t-what">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-what">what_is_gcsp.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body">
+    <h3>What Is GCSP?</h3>
+    <p>UMBC's Grand Challenge Scholars Program brings together students from all majors to work on important societal problems. It builds the experience and skills to tackle the National Academy of Engineering's Grand Challenges.</p>
+   </div>
+  </section>
+ </div>
+</div>
+
+<!-- ===== 3. WHY I JOINED ===== -->
+<div class="band">
+ <div class="grid">
+  <section class="win s12 active term" aria-labelledby="t-why">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-why">why_i_joined</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body">
+    <div class="menu" aria-hidden="true"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+    <div class="address" aria-hidden="true"><span>Address</span><b>~/gcsp/why_i_joined.txt</b></div>
+    <div class="term-body">
+     <div class="why-top">
+      <div>
+       <p class="prompt" aria-hidden="true"><b>&gt;</b> cat why_i_joined.txt</p>
+       <h3>Why I Joined GCSP</h3>
+       <h4>A bigger problem</h4>
+       <p>I wanted to connect my security work to something larger than one class or project.</p>
+       <h4>New perspectives</h4>
+       <p>I wanted to explore topics that rarely come up in my usual circles.</p>
+       <h4>A better question</h4>
+       <p>Not only "does it work?" but "who does it affect?"</p>
+      </div>
+      <!-- Main photo: images/why-1.jpg -->
+      <div class="gallery"><figure><img src="images/why-1.jpg" alt="Shrikant in the Grand Challenge Scholars Program"></figure></div>
+     </div>
+     <!-- Photo strip: images/why-2.jpg to why-5.jpg. Copy a <figure> line to add more. -->
+     <div class="gallery strip">
+      <figure><img src="images/why-2.jpg" alt="Grand Challenge Scholars Program photo"></figure>
+      <figure><img src="images/why-3.jpg" alt="Grand Challenge Scholars Program photo"></figure>
+      <figure><img src="images/why-4.jpg" alt="Grand Challenge Scholars Program photo"></figure>
+      <figure><img src="images/why-5.jpg" alt="Grand Challenge Scholars Program photo"></figure>
+     </div>
+     <p class="prompt" aria-hidden="true"><b>&gt;</b> <span class="cursor"></span></p>
+    </div>
+   </div>
+  </section>
+ </div>
+</div>
+
+<!-- ===== 4. CHOSEN GRAND CHALLENGE ===== -->
+<section class="band cream" aria-labelledby="t-gc">
+ <p class="prompt">My Grand Challenge</p>
+ <h2 id="t-gc">Secure Cyberspace</h2>
+ <p>Hospitals, power grids, and vehicles all run on networked systems. I work on finding their weaknesses before attackers do.</p>
+ <a class="btn" href="experiences.html">See my work</a>
+</section>
+
+<!-- ===== 5. PROGRAM AREAS ===== -->
+<div class="band">
+ <div class="grid">
+  <section class="win s12 active" aria-labelledby="t-areas">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-areas">program_areas/</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body">
+    <!-- Photos: images/area-<name>.jpg -->
+    <ul class="cards areas">
+     <li><a href="competencies.html"><img src="images/area-research.jpg" alt=""><strong>Research</strong></a></li>
+     <li><a href="competencies.html"><img src="images/area-global.jpg" alt=""><strong>Global Perspectives</strong></a></li>
+     <li><a href="competencies.html"><img src="images/area-interdisciplinary.jpg" alt=""><strong>Interdisciplinarity</strong></a></li>
+     <li><a href="competencies.html"><img src="images/area-service.jpg" alt=""><strong>Service</strong></a></li>
+     <li><a href="competencies.html"><img src="images/area-entrepreneurship.jpg" alt=""><strong>Entrepreneurship</strong></a></li>
+    </ul>
+   </div>
+  </section>
+ </div>
+</div>
+
 </main>
 
 </div>
 <!-- The bottom bar and image viewer are added by app.js. Pages and experiences are listed in site.js. -->
-<script src="site.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="site.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

@@ -35,6 +35,9 @@ Save the photo in `images/` under the name below. Nothing else needs editing.
 | Photo | File names |
 |---|---|
 | Headshot, About me | `headshot.jpg`, `about.jpg` (both added) |
+| GCSP logo (Home) | `gcsp-logo.png` |
+| Why I joined (Home) | `why-1.jpg` (large), `why-2.jpg` to `why-5.jpg` (photo strip) |
+| Program areas (Home) | `area-research.jpg`, `area-global.jpg`, `area-interdisciplinary.jpg`, `area-service.jpg`, `area-entrepreneurship.jpg` |
 | Failure-Aware Episodic Memory | `faem-1.jpg` (FAEM architecture), `faem-2.jpg` (Results), `faem-3.jpg` (Presenting the research) |
 | Autonomous Aircraft for SUAS | `suas-1.jpg` (The aircraft), `suas-2.jpg` (The team), `suas-3.jpg` (Aerial map) |
 | Post-Quantum Cryptography | `pqc-1.jpg` (Benchmark results), `pqc-2.jpg` (Presenting the research), `pqc-3.jpg` (The lab) |
@@ -89,7 +92,7 @@ Change the values at the top of `style.css`, e.g. `--desk` for the background or
 
 ## If a change doesn't show up
 
-Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=3` (to `?v=4`, and so on) in all the HTML files.
+Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=4` (to `?v=5`, and so on) in all the HTML files.
 
 ## Publishing on GitHub Pages (free)
 

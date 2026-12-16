@@ -44,9 +44,9 @@ Save the photo in `images/` under the name below. Nothing else needs editing.
 | Post-Quantum Cryptography | `pqc-1.jpg` (Benchmark results), `pqc-2.jpg` (Presenting the research), `pqc-3.jpg` (The lab) |
 | C2PA Certificate Revocation | `c2pa-1.jpg` (poster, added) |
 | Dynamic Thrust Test Stand | `thrust-stand-1.jpg` (board render, added), `thrust-stand-2.jpg` (schematic, added), `thrust-stand-3.jpg` (the stand) |
-| Teaching ENES 101 | `enes101-1.jpg` (The class), `enes101-2.jpg` (Student projects), `enes101-3.jpg` (Final competition) |
+| Teaching ENES 101 | `ENES101_entireclass.jpg`, `ENES101Class.jpg` (also the cover), `enes101_comp.jpg` (all added) |
 
-Photo 1 of each experience is also its cover on the Experiences page. When you open the site on your computer, empty spots show the file name they need. Online, empty gallery spots are hidden.
+Photo 1 of each experience is also its cover on the Experiences page, unless its line in `site.js` sets `cover: "name.jpg"`. When you open the site on your computer, empty spots show the file name they need. Online, empty gallery spots are hidden.
 
 **A gallery** (clicking any image opens it full size with Prev/Next). Paste this inside any window and add one `<figure>` per photo (use `../images/` in an experience file):
 
@@ -85,7 +85,7 @@ Photo 1 of each experience is also its cover on the Experiences page. When you o
 { id: "robot", file: "robot_project", title: "Robot Project", tag: "Hardware" },
 ```
 
-It then appears in every experience list automatically.
+It then appears in every experience list automatically. To show it in a program area popup on Home too, add its `id` to that area under `AREAS` in `site.js`. An area with an empty list says "Coming soon".
 
 On the Competencies page, light an area's lamp by changing `class="lamp"` to `class="lamp on"` and `class="st"` to `class="st on"`.
 
@@ -99,7 +99,7 @@ Change the values at the top of `style.css`, e.g. `--desk` for the background or
 
 ## If a change doesn't show up
 
-Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=6` (to `?v=7`, and so on) in all the HTML files.
+Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=8` (to `?v=9`, and so on) in all the HTML files.
 
 ## Publishing on GitHub Pages (free)
 

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div class="desk">
@@ -116,13 +116,13 @@
   <section class="win s12 active" aria-labelledby="t-areas">
    <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-areas">program_areas/</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
    <div class="body">
-    <!-- Program area thumbnails -->
+    <!-- Each one opens a popup. Choose what is in it under AREAS in site.js. -->
     <ul class="cards areas">
-     <li><a href="competencies.html"><img src="images/research.jpg" alt=""><strong>Research</strong></a></li>
-     <li><a href="competencies.html"><img src="images/globalperspectives.jpg" alt=""><strong>Global Perspectives</strong></a></li>
-     <li><a href="competencies.html"><img src="images/interdisciplinary.jpg" alt=""><strong>Interdisciplinarity</strong></a></li>
-     <li><a href="competencies.html"><img src="images/service.jpg" alt=""><strong>Service</strong></a></li>
-     <li><a href="competencies.html"><img src="images/entrepenuer.jpg" alt=""><strong>Entrepreneurship</strong></a></li>
+     <li><a href="competencies.html" data-area="research" aria-haspopup="dialog"><img src="images/research.jpg" alt=""><strong>Research</strong></a></li>
+     <li><a href="competencies.html" data-area="global" aria-haspopup="dialog"><img src="images/globalperspectives.jpg" alt=""><strong>Global Perspectives</strong></a></li>
+     <li><a href="competencies.html" data-area="interdisciplinary" aria-haspopup="dialog"><img src="images/interdisciplinary.jpg" alt=""><strong>Interdisciplinarity</strong></a></li>
+     <li><a href="competencies.html" data-area="service" aria-haspopup="dialog"><img src="images/service.jpg" alt=""><strong>Service</strong></a></li>
+     <li><a href="competencies.html" data-area="entrepreneurship" aria-haspopup="dialog"><img src="images/entrepenuer.jpg" alt=""><strong>Entrepreneurship</strong></a></li>
     </ul>
    </div>
   </section>
@@ -133,7 +133,7 @@
 
 </div>
 <!-- The bottom bar and image viewer are added by app.js. Pages and experiences are listed in site.js. -->
-<script src="site.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="site.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

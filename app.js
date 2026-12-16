@@ -26,9 +26,28 @@ document.querySelectorAll(".files").forEach(list => {
   list.innerHTML = EXPERIENCES.map(e => `
 <li><a href="${ROOT}experiences/${e.id}.html"${e.id === entryId ? ' aria-current="page"' : ""}><span class="ico" aria-hidden="true">&#9636;</span>${e.file}</a></li>`).join("");
 });
-document.querySelectorAll(".cards:not(.areas)").forEach(list => {
-  list.innerHTML = EXPERIENCES.map(e => `
-<li><a href="${ROOT}experiences/${e.id}.html"><img src="${ROOT}images/${e.id}-1.jpg" alt=""><strong>${e.title}</strong><span>${e.tag}</span></a></li>`).join("");
+const cards = list => list.map(e => `
+<li><a href="${ROOT}experiences/${e.id}.html"><img src="${ROOT}images/${e.cover || `${e.id}-1.jpg`}" alt=""><strong>${e.title}</strong><span>${e.tag}</span></a></li>`).join("");
+document.querySelectorAll(".cards:not(.areas)").forEach(list => { list.innerHTML = cards(EXPERIENCES); });
+
+/* ---------- program area popups (Home) ---------- */
+document.querySelectorAll("[data-area]").forEach(link => {
+  const area = AREAS.find(a => a.id === link.dataset.area);
+  if (!area) return;
+  const items = area.show.map(id => EXPERIENCES.find(e => e.id === id)).filter(Boolean);
+  document.body.insertAdjacentHTML("beforeend", `
+<dialog class="win active popup" aria-labelledby="t-area-${area.id}">
+ <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-area-${area.id}">${area.name}</h2><button class="tb close" aria-label="Close ${area.name}">&times;</button></div>
+ <div class="body">${items.length ? `<ul class="cards">${cards(items)}</ul>` : `<p class="soon">Coming soon</p>`}</div>
+</dialog>`);
+  const popup = document.body.lastElementChild;
+  link.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    popup.showModal();
+  });
+  popup.querySelector(".close").addEventListener("click", () => popup.close());
+  popup.addEventListener("click", e => { if (e.target === popup) popup.close(); });
 });
 
 /* ---------- scrolling document windows: one image per page ---------- */

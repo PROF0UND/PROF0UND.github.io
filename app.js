@@ -21,12 +21,14 @@ document.querySelector(".desk").insertAdjacentHTML("beforeend", `
  <div class="clock" id="clock" aria-hidden="true">--:--</div>
 </nav>`);
 
-/* ---------- experience list ---------- */
+/* ---------- experience lists: small (.files) and photo cards (.cards) ---------- */
 document.querySelectorAll(".files").forEach(list => {
-  const detailed = list.classList.contains("detailed");
   list.innerHTML = EXPERIENCES.map(e => `
-<li><a href="${ROOT}experiences/${e.id}.html"${e.id === entryId ? ' aria-current="page"' : ""}>
- <span class="ico" aria-hidden="true">&#9636;</span><span>${e.file}${detailed ? `<span class="about">${e.title}<br>Competency: ${e.competency}</span>` : ""}</span></a></li>`).join("");
+<li><a href="${ROOT}experiences/${e.id}.html"${e.id === entryId ? ' aria-current="page"' : ""}><span class="ico" aria-hidden="true">&#9636;</span>${e.file}</a></li>`).join("");
+});
+document.querySelectorAll(".cards").forEach(list => {
+  list.innerHTML = EXPERIENCES.map(e => `
+<li><a href="${ROOT}experiences/${e.id}.html"><img src="${ROOT}images/${e.id}-1.jpg" alt=""><strong>${e.title}</strong><span>${e.tag}</span></a></li>`).join("");
 });
 
 /* ---------- image viewer window ---------- */
@@ -40,14 +42,21 @@ document.body.insertAdjacentHTML("beforeend", `
  </div>
 </dialog>`);
 
-/* ---------- missing images show a placeholder ---------- */
-const MISSING = ROOT + "images/missing.svg";
+/* ---------- missing images ----------
+   On your computer: a box showing the file name to add to images/.
+   Online: gallery photos that don't exist yet are hidden, other spots show a plain picture icon. */
+const LOCAL = ["", "localhost", "127.0.0.1"].includes(location.hostname);
+function placeholder(name){
+  return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#e6e3f0"/><g transform="translate(148 ${name ? 70 : 105})"><rect width="104" height="84" fill="#6b6784"/><rect x="4" y="4" width="96" height="14" fill="#7b5ea0"/><rect x="4" y="18" width="96" height="62" fill="#bab6c9"/><circle cx="28" cy="36" r="9" fill="#e0a030"/><path d="M8 76 40 44 58 60 74 48 96 76z" fill="#6a7fa8"/></g><text x="200" y="196" text-anchor="middle" font-family="monospace" font-weight="700" font-size="22" fill="#1f1b2e">${name}</text></svg>`);
+}
 function fallback(img){
   if (img.dataset.missing) return;
+  const name = img.getAttribute("src").split("/").pop();
+  const fig = img.closest(".gallery figure");
   img.dataset.missing = "1";
-  img.dataset.orig = img.getAttribute("src");
-  img.title = "Missing file: " + img.getAttribute("src");
-  img.src = MISSING;
+  img.dataset.orig = name;
+  if (fig && !LOCAL) fig.hidden = true;
+  img.src = placeholder(LOCAL ? name : "");
 }
 document.querySelectorAll("img").forEach(img => {
   img.addEventListener("error", () => fallback(img));
@@ -57,7 +66,7 @@ document.querySelectorAll("img").forEach(img => {
 /* ---------- windows: click to focus, button to collapse ---------- */
 document.querySelectorAll(".workspace .win").forEach(w => {
   w.addEventListener("mousedown", () => {
-    w.parentElement.querySelectorAll(".win").forEach(o => o.classList.remove("active"));
+    w.closest(".grid").querySelectorAll(".win").forEach(o => o.classList.remove("active"));
     w.classList.add("active");
   });
 });
@@ -87,8 +96,7 @@ function show(i){
   document.getElementById("v-prev").hidden = document.getElementById("v-next").hidden = group.length < 2;
 }
 document.querySelectorAll(".gallery").forEach(gal => {
-  const figs = [...gal.querySelectorAll("figure")];
-  figs.forEach((fig, i) => {
+  gal.querySelectorAll("figure").forEach(fig => {
     const img = fig.querySelector("img");
     if (!img) return;
     const btn = document.createElement("button");
@@ -96,7 +104,11 @@ document.querySelectorAll(".gallery").forEach(gal => {
     btn.setAttribute("aria-label", "Open image: " + (img.alt || "image"));
     img.replaceWith(btn);
     btn.appendChild(img);
-    btn.addEventListener("click", () => { group = figs; show(i); viewer.showModal(); });
+    btn.addEventListener("click", () => {
+      group = [...gal.querySelectorAll("figure:not([hidden])")];
+      show(group.indexOf(fig));
+      viewer.showModal();
+    });
   });
 });
 document.getElementById("v-prev").addEventListener("click", () => show(index - 1));

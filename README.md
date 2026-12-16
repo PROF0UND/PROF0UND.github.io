@@ -26,18 +26,23 @@ Change the words between the tags and leave the tags alone:
 <p>This is a paragraph. Edit these words.</p>
 ```
 
-Yellow placeholders look like `<mark class="todo">[...]</mark>`. Replace the whole `<mark>...</mark>` with your text, then search the folder for `class="todo"` to confirm none are left.
-
 To rename a window, edit its title, e.g. `<h2 id="t-about">about_me.txt</h2>`.
 
 ## Adding images
 
-1. Put the file in `images/`. Use lowercase names with no spaces, e.g. `suas-launch-2026.jpg`.
-2. Point an `<img>` at it: `<img src="images/suas-launch-2026.jpg" alt="Describe what's in the photo">`.
+Save the photo in `images/` under the name below. Nothing else needs editing.
 
-Files inside `experiences/` are one folder down, so their image paths start with `../`: `<img src="../images/suas-launch-2026.jpg" ...>`.
+| Photo | File names |
+|---|---|
+| Headshot, About me | `headshot.jpg`, `about.jpg` (both added) |
+| Failure-Aware Episodic Memory | `faem-1.jpg` (FAEM architecture), `faem-2.jpg` (Results), `faem-3.jpg` (Presenting the research) |
+| Autonomous Aircraft for SUAS | `suas-1.jpg` (The aircraft), `suas-2.jpg` (The team), `suas-3.jpg` (Aerial map) |
+| Post-Quantum Cryptography | `pqc-1.jpg` (Benchmark results), `pqc-2.jpg` (Presenting the research), `pqc-3.jpg` (The lab) |
+| Security Log Analysis | `technuf-1.jpg` (System diagram), `technuf-2.jpg` (The chatbot), `technuf-3.jpg` (The team) |
+| Dynamic Thrust Test Stand | `thrust-stand-1.jpg` (The test stand), `thrust-stand-2.jpg` (The circuit board), `thrust-stand-3.jpg` (KiCad design) |
+| Teaching ENES 101 | `enes101-1.jpg` (The class), `enes101-2.jpg` (Student projects), `enes101-3.jpg` (Final competition) |
 
-**Your headshot:** save it as `images/headshot.jpg` and it appears on the Home page automatically.
+Photo 1 of each experience is also its cover on the Experiences page. When you open the site on your computer, empty spots show the file name they need. Online, empty gallery spots are hidden.
 
 **A gallery** (clicking any image opens it full size with Prev/Next). Paste this inside any window and add one `<figure>` per photo (use `../images/` in an experience file):
 
@@ -59,21 +64,15 @@ Files inside `experiences/` are one folder down, so their image paths start with
 - Convert iPhone `.HEIC` photos to `.jpg` first, since most browsers can't show HEIC.
 - Resize photos to about 1600 px on the long side so pages load fast. With ImageMagick:
   `mogrify -resize 1600x1600\> -quality 82 images/*.jpg`
-- A missing or misspelled file shows an "IMAGE NOT FOUND" box, which makes typos easy to spot.
 
 ## Adding an experience
 
-1. Copy `experiences/faem.html` to a new file in the same folder, e.g. `experiences/suas.html`.
-2. In the copy, change the `<title>`, the description, the window title (`faem_research.txt`), the text, and the images.
-3. In `site.js`, add a block to `EXPERIENCES`. The `id` must match the file name:
+1. Copy `experiences/faem.html` to a new file in the same folder, e.g. `experiences/robot.html`.
+2. In the copy, change the `<title>`, the description, the hidden `<h1>`, the window title (`faem_research.txt`), the text, and the image names.
+3. In `site.js`, add a line to `EXPERIENCES`. The `id` must match the file name, and the cover photo is `images/<id>-1.jpg`:
 
 ```js
-{
-  id: "suas",
-  file: "suas_competition",
-  title: "SUAS Competition",
-  competency: "Interdisciplinarity",
-},
+{ id: "robot", file: "robot_project", title: "Robot Project", tag: "Hardware" },
 ```
 
 It then appears in every experience list automatically.
@@ -88,10 +87,14 @@ Copy `contact.html` to a new file, e.g. `resume.html`, change its `<title>`, hid
 
 Change the values at the top of `style.css`, e.g. `--desk` for the background or `--pink` for active title bars.
 
+## If a change doesn't show up
+
+Browsers keep old copies of `style.css`, `site.js` and `app.js` for a while. Press **Ctrl+Shift+R** to reload without them. To make every visitor get the new copy at once, raise the number in `?v=3` (to `?v=4`, and so on) in all the HTML files.
+
 ## Publishing on GitHub Pages (free)
 
 1. On GitHub, create a new **public** repository, e.g. `gcsp-portfolio`.
-2. On the empty repo page, click **uploading an existing file**. Drag in everything in this folder, including the `experiences` and `images` folders, then click **Commit changes**.
+2. On the empty repo page, click **uploading an existing file**. Drag in everything in this folder except your resume (it has your phone number on it), including the `experiences` and `images` folders, then click **Commit changes**.
 3. Go to **Settings → Pages**. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main**, folder to **/ (root)**, and click **Save**.
 4. After a minute or two, the site is live at `https://YOUR-USERNAME.github.io/gcsp-portfolio/`.
 

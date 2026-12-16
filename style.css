@@ -56,7 +56,6 @@ button.tb:active,.btn:active{border-color:var(--gray-dk) var(--gray-lt) var(--gr
 .prompt b{color:var(--pink)}
 a{color:#3a2f8a}a:hover{color:var(--pink)}
 a:focus-visible,button:focus-visible{outline:3px dashed var(--amber);outline-offset:2px}
-.todo{background:#ffe27a;color:#3b2f00;border:1px dashed #a07d00;padding:0 3px}
 .btn{display:inline-block;font-family:var(--mono);font-size:14px;background:var(--gray);color:var(--ink);padding:6px 12px;margin-top:8px;cursor:pointer;text-decoration:none;border:2px solid;border-color:var(--gray-lt) var(--gray-dk) var(--gray-dk) var(--gray-lt)}
 .btn:hover{color:var(--ink);background:var(--gray-lt)}
 
@@ -69,15 +68,32 @@ a:focus-visible,button:focus-visible{outline:3px dashed var(--amber);outline-off
 .files li{list-style:none;margin:0}
 .files a{text-decoration:none;font-size:15px;padding:8px 10px;border-bottom:1px dotted var(--gray);color:var(--ink);display:flex;gap:8px;align-items:baseline}
 .files a:hover{background:var(--gray-lt)}
-.files .about{display:block;font-size:14px;color:var(--gray-dk)}
 .files a[aria-current=page]{background:var(--plum);color:#fff}
 .files .ico{font-family:var(--mono);color:var(--pink)}
 .files a[aria-current=page] .ico{color:#fff}
-.soon{font-family:var(--mono);font-size:14px;color:var(--gray-dk);margin:0;padding:8px 10px}
-dl.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:12px 0 0;padding:10px 12px;background:var(--gray-lt);border:1px solid var(--gray)}
-dl.meta div{min-width:0}
-dl.meta dt{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-dk)}
-dl.meta dd{margin:0;font-size:15px}
+
+/* ---------- experience cards ---------- */
+.body ul.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards li{margin:0}
+.cards a{display:block;height:100%;background:var(--gray);color:var(--ink);padding:4px 4px 10px;text-decoration:none;border:2px solid;border-color:var(--gray-lt) var(--gray-dk) var(--gray-dk) var(--gray-lt)}
+.cards a:hover{background:var(--gray-lt)}
+.cards img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.cards strong,.cards span{display:block;font-family:var(--mono);padding:0 6px}
+.cards strong{font-size:15px;line-height:1.35;margin-top:8px}
+.cards span{font-size:13px;margin-top:2px}
+
+/* ---------- home ---------- */
+.stack{display:grid;gap:20px}
+.about-me{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center}
+.about-me .photo{aspect-ratio:4/3}
+.about-me ul{margin:0}
+
+/* ---------- experience page ---------- */
+.entry .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.entry .gallery figure:first-child{grid-column:1/-1}
+.entry .gallery figure:first-child img{aspect-ratio:16/9}
+.gallery figure[hidden]{display:none}
+.takeaway{border-left:4px solid var(--pink);padding-left:12px;font-weight:600}
 
 /* ---------- gallery (use anywhere) ---------- */
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:8px 0 14px}
@@ -128,7 +144,8 @@ dialog.viewer::backdrop{background:rgba(20,15,50,.65)}
   .grid{gap:14px}
   .s4,.s5,.s6,.s7,.s8,.s12{grid-column:span 12}
   .body{padding:14px}
-  dl.meta{grid-template-columns:1fr}
+  .body ul.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .about-me{grid-template-columns:1fr}
   .dots{display:none}
   .contact li{grid-template-columns:1fr}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}

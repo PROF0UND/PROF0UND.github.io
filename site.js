@@ -8,12 +8,13 @@ const PAGES = [
   { id: "contact",      name: "Contact" },
 ];
 
-/* Experiences, in order. id = file name in experiences/ without .html */
+/* Experiences, in order. id = file name in experiences/ without .html
+   Cover photo = images/<id>-1.jpg */
 const EXPERIENCES = [
-  {
-    id: "faem",
-    file: "faem_research",
-    title: "Failure-Aware Episodic Memory for Autonomous Penetration-Testing Agents",
-    competency: "Research",
-  },
+  { id: "faem", file: "faem_research", title: "Failure-Aware Episodic Memory", tag: "Research" },
+  { id: "suas", file: "suas_competition", title: "Autonomous Aircraft for SUAS", tag: "Competition" },
+  { id: "pqc", file: "post_quantum_crypto", title: "Post-Quantum Cryptography", tag: "Research" },
+  { id: "technuf", file: "technuf_internship", title: "Security Log Analysis", tag: "Internship" },
+  { id: "thrust-stand", file: "thrust_stand", title: "Dynamic Thrust Test Stand", tag: "Hardware" },
+  { id: "enes101", file: "enes101_teaching", title: "Teaching ENES 101", tag: "Teaching" },
 ];

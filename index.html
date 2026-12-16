@@ -3,70 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shrikant | GCSP E-Portfolio</title>
+<title>Shrikant Bhatnagar | GCSP E-Portfolio</title>
 <meta name="description" content="Grand Challenges Scholars Program e-portfolio: Secure Cyberspace.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23bab6c9'/%3E%3Crect x='2' y='2' width='12' height='3' fill='%23b3446f'/%3E%3Crect x='2' y='6' width='12' height='8' fill='%23f6efe1'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<!--
-  HOW TO EDIT
-  - Text: change the words between the tags, e.g. <p>your words</p>. Leave the tags alone.
-  - Yellow placeholders look like <mark class="todo">[...]</mark>. Replace the whole <mark>...</mark>.
-  - Images: put files in the images/ folder, then point an <img src="images/your-file.jpg"> at them.
-  - See README.md for galleries, new experiences, new pages, and publishing.
--->
 <div class="desk">
-<h1 class="sr-only">Shrikant <mark class="todo">[Last Name]</mark> | GCSP E-Portfolio</h1>
+<h1 class="sr-only">Shrikant Bhatnagar | GCSP E-Portfolio</h1>
 
-<main class="workspace" id="home" aria-label="Home">
+<main class="workspace" aria-label="Home">
  <div class="grid">
-
-  <section class="win s8 active" aria-labelledby="t-gc">
-   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-gc">grand_challenge.exe</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
-   <div class="body">
-    <p class="prompt"><b>&gt;</b> cat my_grand_challenge.txt</p>
-    <h3>Secure Cyberspace</h3>
-    <p class="prompt">NAE Grand Challenge &middot; chosen by Shrikant <mark class="todo">[Last Name]</mark></p>
-    <p>I chose the NAE Grand Challenge of securing cyberspace. Nearly everything people depend on, including hospitals, power grids, vehicles, and the devices in their pockets, now runs on networked software and hardware. When those systems fail or are attacked, the harm is real and often hard to undo.</p>
-    <p>I picked this challenge because it is where my own work already sits. My research asks how autonomous penetration-testing agents learn from their failures, which is a question about finding weaknesses before attackers do. <mark class="todo">[Add one or two sentences on the moment you first became interested in security: a class, a CTF, a project.]</mark></p>
-   </div>
-  </section>
 
   <section class="win s4" aria-labelledby="t-photo">
    <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-photo">scholar.bmp</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
    <div class="body">
-    <!-- Put your photo in images/ named headshot.jpg (or change the file name below). -->
-    <div class="photo"><img src="images/headshot.jpg" alt="Portrait of Shrikant"></div>
-    <p class="caption">Shrikant <mark class="todo">[Last Name]</mark><br>CE &middot; UMBC &middot; 2028</p>
+    <div class="photo"><img src="images/headshot.jpg" alt="Portrait of Shrikant Bhatnagar"></div>
+    <p class="caption"><strong>Shrikant Bhatnagar</strong><br>Computer Engineering<br>UMBC &middot; 2028</p>
    </div>
   </section>
 
-  <section class="win s6" aria-labelledby="t-about">
+  <div class="s8 stack">
+  <section class="win active" aria-labelledby="t-gc">
+   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-gc">grand_challenge.exe</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
+   <div class="body">
+    <p class="prompt">My NAE Grand Challenge</p>
+    <h3>Secure Cyberspace</h3>
+    <p>Hospitals, power grids, and vehicles all run on networked systems. I work on finding their weaknesses before attackers do.</p>
+    <p>I joined the Grand Challenges Scholars Program to connect that work to a larger problem, and to ask who it affects.</p>
+    <a class="btn" href="experiences.html">See my work</a>
+   </div>
+  </section>
+  <section class="win" aria-labelledby="t-about">
    <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-about">about_me.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
    <div class="body">
-    <p>I'm Shrikant <mark class="todo">[Last Name]</mark>, a Computer Engineering student at the University of Maryland, Baltimore County (UMBC), graduating in 2028. I'm an undergraduate researcher on Failure-Aware Episodic Memory (FAEM) for autonomous penetration-testing agents, working with Dr. Keke Chen. I'm also a CWIT Cyber Scholar and completed the AIM-PQC program on post-quantum cryptography with Dr. Lei Zhang.</p>
-    <p>Outside the lab, I build and compete with the Student Unmanned Aerial Systems (SUAS) organization, serve as <mark class="todo">[your AIAA title]</mark> of UMBC AIAA, and work as a TA for ENES 101 and as a campus tutor. <mark class="todo">[Add one personal sentence: a hobby or a project you're proud of.]</mark></p>
+    <div class="about-me">
+     <div class="photo"><img src="images/about.jpg" alt="Shrikant leaning against a small propeller plane"></div>
+     <ul>
+      <li>Security researcher</li>
+      <li>CWIT Cyber Scholar</li>
+      <li>Vice President, AIAA at UMBC</li>
+      <li>ENES 101 teaching assistant</li>
+     </ul>
+    </div>
    </div>
   </section>
-
-  <section class="win s6" aria-labelledby="t-why">
-   <div class="title"><span class="mbtn" aria-hidden="true"></span><h2 id="t-why">why_i_joined.txt</h2><button class="tb min" aria-label="Collapse window" aria-expanded="true"></button><span class="tb max" aria-hidden="true"></span></div>
-   <div class="body">
-    <p>I joined the Grand Challenge Scholars Program for two reasons. First, I wanted a structured way to connect my cybersecurity interests to a larger problem than any single class or project. Second, I wanted exposure to topics that rarely come up in my usual circles, such as <mark class="todo">[one or two topics, e.g. the global or social side of security]</mark>.</p>
-    <p>I expect the program to push me to ask who my work affects and how, and not only whether it works.</p>
-   </div>
-  </section>
+  </div>
 
  </div>
 </main>
 
 </div>
 <!-- The bottom bar and image viewer are added by app.js. Pages and experiences are listed in site.js. -->
-<script src="site.js"></script>
-<script src="app.js"></script>
+<script src="site.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
